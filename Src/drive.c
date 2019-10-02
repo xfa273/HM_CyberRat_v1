@@ -104,7 +104,7 @@ void rotate_L90(void){
   drive_set_dir(ROTATE_L);            //左に旋回するようモータの回転方向を設定
   drive_wait();                       //機体が安定するまで待機
   driveA(PULSE_ROT_L90/2);            //加速しながら指定パルスの半分回転。
-  driveD(PULSE_ROT_L90/2);             //減速しながら指定パルスの半分回転。
+  driveD(PULSE_ROT_L90/2);            //減速しながら指定パルスの半分回転。
   drive_wait();                       //機体が安定するまで待機
   drive_set_dir(FORWARD);             //前進するようにモータの回転方向を設定
 }
@@ -121,8 +121,8 @@ void rotate_180(void){
   MF.FLAG.CTRL = 0;                   //制御を無効にする
   drive_set_dir(ROTATE_R);            //左に旋回するようモータの回転方向を設定
   drive_wait();                       //機体が安定するまで待機
-  driveA(PULSE_ROT_R90);            //加速しながら指定パルスの半分回転。
-  driveD(PULSE_ROT_R90);             //減速しながら指定パルスの半分回転。
+  driveA(PULSE_ROT_R90);              //加速しながら指定パルスの半分回転
+  driveD(PULSE_ROT_R90);              //減速しながら指定パルスの半分回転
   drive_wait();                       //機体が安定するまで待機
   drive_set_dir(FORWARD);             //前進するようにモータの回転方向を設定
 }
@@ -135,15 +135,10 @@ void rotate_180(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_R90(void){
 
-  MF.FLAG.DECL = 0;
-  MF.FLAG.DEF = 1;
-  MF.FLAG.ACCL = 0;                   //加速・減速フラグをクリア，デフォルトインターバルフラグをセット
-  drive_start();                      //走行開始
-
-  //====回転====
-  while((pulse_l < 465) || (pulse_r < 179));      //左右のモータが規定分のパルス以上進むまで待機
-
-  drive_stop();
+  MF.FLAG.CTRL = 0;                   //制御を無効にする
+  driveC(PULSE_AP);                   //助走パルス分だけ等速で直進する
+  driveSR(PULSE_TUR_OUT);             //指定パルス分スラロームで右旋回する
+  driveC(PULSE_AP);                   //助走パルス分だけ等速で直進する
 }
 
 
@@ -155,15 +150,11 @@ void turn_R90(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_L90(void){
 
-  MF.FLAG.DECL = 0;
-  MF.FLAG.DEF = 1;
-  MF.FLAG.ACCL = 0;                   //加速・減速フラグをクリア，デフォルトインターバルフラグをセット
-  drive_start();                      //走行開始
+  MF.FLAG.CTRL = 0;                   //制御を無効にする
+  driveC(PULSE_AP);                   //助走パルス分だけ等速で直進する
+  driveSL(PULSE_TUR_OUT);             //指定パルス分スラロームで右旋回する
+  driveC(PULSE_AP);                   //助走パルス分だけ等速で直進する
 
-  //====回転====
-  while((pulse_l < PULSE_TUR_IN) || (pulse_r < PULSE_TUR_OUT));      //左右のモータが規定分のパルス以上進むまで待機
-
-  drive_stop();
 }
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
@@ -290,8 +281,49 @@ void driveC(uint16_t dist){
   drive_stop();
 }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//driveSR
+// 指定パルス分スラロームで右旋回して停止する
+// 引数1：dist_out …… 外輪が走行するパルス
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void driveSR(uint16_t dist_out){
 
+  //====回転開始====
+  MF.FLAG.DECL = 0;
+  MF.FLAG.DEF = 0;
+  MF.FLAG.ACCL = 0;
+  MF.FLAG.TURN_R = 1;
+  MF.FLAG.TURN_L = 0;//加速・減速・デフォルトインターバルフラグをリセット、右スラロームフラグをセット
+  drive_start();                      //走行開始
 
+  //====回転====
+  while(pulse_l < dist_out);      //左右のモータが定速分のパルス以上進むまで待機
+
+  drive_stop();
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//driveSL
+// 指定パルス分スラロームで左旋回して停止する
+// 引数1：dist_out …… 外輪が走行するパルス
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void driveSL(uint16_t dist_out){
+
+  //====回転開始====
+  MF.FLAG.DECL = 0;
+  MF.FLAG.DEF = 0;
+  MF.FLAG.ACCL = 0;
+  MF.FLAG.TURN_R = 0;
+  MF.FLAG.TURN_L = 1;    //加速・減速・デフォルトインターバルフラグ・右スラロームフラグをリセット、左スラロームフラグをセット
+  drive_start();                      //走行開始
+
+  //====回転====
+  while(pulse_r < dist_out);      //左右のモータが定速分のパルス以上進むまで待機
+
+  drive_stop();
+}
 /*==========================================================
     初期化関数・設定関数・その他関数
 ==========================================================*/
@@ -471,7 +503,7 @@ void test_run(void){
         MF.FLAG.CTRL = 0;           //制御を無効にする
         drive_set_dir(FORWARD);     //前進するようにモータの回転方向を設定
         for(i = 0; i < 6; i++){
-          driveC(PULSE_SEC_HALF*2); //一区画のパルス分デフォルトインターバルで走行
+          driveA(PULSE_SEC_HALF*2); //一区画のパルス分デフォルトインターバルで走行
           drive_wait();             //機体が安定するまで待機
         }
         break;
@@ -498,17 +530,19 @@ void test_run(void){
         break;
       case 5:
         //----右90度旋回前進----
-                printf("Turn R90.\n");
-                for(i = 0; i < 16; i++){
-                  turn_R90();
-                }
+        printf("Turn R90.\n");
+        driveA(PULSE_SEC_HALF*2);
+        for(i = 0; i < 16; i++){
+          turn_R90();
+        }
         break;
       case 6:
         //----左90度旋回前進----
-                printf("Turn L90.\n");
-                for(i = 0; i < 16; i++){
-                  turn_L90();
-                }
+        printf("Turn L90.\n");
+        driveA(PULSE_SEC_HALF*2);
+        for(i = 0; i < 16; i++){
+          turn_L90();
+        }
         break;
       case 7:
         //----6区画連続走行----

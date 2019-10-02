@@ -50,6 +50,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
       t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
     }
+    //----右旋回処理----
+    else if(MF.FLAG.TURN_R){
+      max_t_cnt = MAX_T_CNT_S;
+      t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
+      max_t_cnt = MAX_T_CNT;
+    }
+    //----左旋回処理----
+    else if(MF.FLAG.TURN_L){
+      max_t_cnt = MAX_T_CNT_S;
+      t_cnt_l = max(t_cnt_l - 1, min_t_cnt);
+      max_t_cnt = MAX_T_CNT;
+    }
 
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
@@ -79,7 +91,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
       t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
     }
-
+    //----右旋回処理----
+    else if(MF.FLAG.TURN_R){
+      max_t_cnt = MAX_T_CNT_S;
+      t_cnt_r = max(t_cnt_r - 1, min_t_cnt);
+      max_t_cnt = MAX_T_CNT;
+    }
+    //----左旋回処理----
+    else if(MF.FLAG.TURN_L){
+      max_t_cnt = MAX_T_CNT_S;
+      t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
+      max_t_cnt = MAX_T_CNT;
+    }
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
       __HAL_TIM_SET_AUTORELOAD(&htim17, DEFAULT_INTERVAL - dr);   //デフォルトインターバルに制御を加えた値に設定

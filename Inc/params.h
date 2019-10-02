@@ -21,15 +21,16 @@
 #define PULSE_ROT_R90       144   //右90度回転用パルス数 145
 #define PULSE_ROT_L90       144   //左90度回転用パルス数 145
 #define PULSE_ROT_180       289   //180度回転用パルス数 289
-#define PULSE_TUR_IN        179   //旋回用内輪パルス数 179
-#define PULSE_TUR_OUT       465   //旋回用外輪パルス数 465
+#define PULSE_AP            103    //助走パルス数
+#define PULSE_TUR_OUT       352   //旋回用外輪パルス数
 #define PULSE_SETPOS_BACK   300   //後ろ壁に当てるために下がるパルス数
 #define PULSE_SETPOS_SET    95    //後ろ壁から中央までのパルス数
 //----テーブルカウンタ関連----
 #define MAX_T_CNT PULSE_SEC_HALF  //テーブルカウンタの最大値
 #define MIN_T_CNT 0               //テーブルカウンタの最小値
+#define MAX_T_CNT_S PULSE_SEC_HALF*2  //スラローム用のカウンタの最大値
 //----タイマ関連----
-#define DEFAULT_INTERVAL  3000    //デフォルトのインターバル
+#define DEFAULT_INTERVAL  1097    //デフォルトのインターバル
 
 
 //----動作方向関連----
@@ -64,8 +65,8 @@
     探索系
 ------------------------------------------------------------*/
 //----ゴール座標----
-#define GOAL_X 7  //7
-#define GOAL_Y 7  //7
+#define GOAL_X 9  //7
+#define GOAL_Y 6  //7
 
 
 #endif /* INC_PARAMS_H_ */
