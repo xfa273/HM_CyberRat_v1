@@ -18,19 +18,19 @@
 ------------------------------------------------------------*/
 //----走行パルス関連----
 #define PULSE_SEC_HALF      205   //半区画走行用パルス。2倍すると1区画分に 208
-#define PULSE_ROT_R90       144   //右90度回転用パルス数 145
-#define PULSE_ROT_L90       144   //左90度回転用パルス数 145
-#define PULSE_ROT_180       289   //180度回転用パルス数 289
-#define PULSE_AP            103    //助走パルス数
-#define PULSE_TUR_OUT       352   //旋回用外輪パルス数
+#define PULSE_ROT_R90       145   //右90度回転用パルス数 145
+#define PULSE_ROT_L90       145   //左90度回転用パルス数 145
+#define PULSE_ROT_180       295   //180度回転用パルス数 289
+#define PULSE_AP            7    //助走パルス数
+#define PULSE_TUR_OUT       243   //旋回用外輪パルス数
 #define PULSE_SETPOS_BACK   300   //後ろ壁に当てるために下がるパルス数
-#define PULSE_SETPOS_SET    95    //後ろ壁から中央までのパルス数
+#define PULSE_SETPOS_SET    110    //後ろ壁から中央までのパルス数
 //----テーブルカウンタ関連----
 #define MAX_T_CNT PULSE_SEC_HALF  //テーブルカウンタの最大値
 #define MIN_T_CNT 0               //テーブルカウンタの最小値
-#define MAX_T_CNT_S PULSE_SEC_HALF*2  //スラローム用のカウンタの最大値
+#define MAX_T_CNT_S PULSE_SEC_HALF*7  //スラローム用のカウンタの最大値
 //----タイマ関連----
-#define DEFAULT_INTERVAL  1097    //デフォルトのインターバル
+#define DEFAULT_INTERVAL  2500    //デフォルトのインターバル
 
 
 //----動作方向関連----
@@ -54,7 +54,7 @@
 #define CTRL_BASE_L   20   //左制御閾値
 #define CTRL_BASE_R   20   //右制御閾値
 #define CTRL_MAX      5000   //制御量上限値
-#define CTRL_CONT     0.5F  //比例制御係数
+#define CTRL_CONT     0.2F  //比例制御係数
 
 //----赤外線（赤色）LED発光待機時間（単位はマイクロ秒）
 #define IR_WAIT_US  15

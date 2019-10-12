@@ -51,18 +51,22 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
     }
     //----右旋回処理----
-    else if(MF.FLAG.TURN_R){
+    if(MF.FLAG.TURN_RI){
       max_t_cnt = MAX_T_CNT_S;
-      t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
-      max_t_cnt = MAX_T_CNT;
-    }
-    //----左旋回処理----
-    else if(MF.FLAG.TURN_L){
-      max_t_cnt = MAX_T_CNT_S;
-      t_cnt_l = max(t_cnt_l - 1, min_t_cnt);
-      max_t_cnt = MAX_T_CNT;
+      t_cnt_l = min(t_cnt_l + 3, max_t_cnt);
     }
 
+    else if(MF.FLAG.TURN_RO){
+      t_cnt_l = max(t_cnt_l - 3, MAX_T_CNT);
+    }
+    //----左旋回処理----
+    else if(MF.FLAG.TURN_LI){
+      t_cnt_l = max(t_cnt_l - 3, min_t_cnt);
+    }
+
+    else if(MF.FLAG.TURN_LO){
+      t_cnt_l = min(t_cnt_l + 3, MAX_T_CNT);
+    }
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
       __HAL_TIM_SET_AUTORELOAD(&htim16, DEFAULT_INTERVAL - dl );  //デフォルトインターバルに制御を加えた値に設定
@@ -92,16 +96,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
     }
     //----右旋回処理----
-    else if(MF.FLAG.TURN_R){
-      max_t_cnt = MAX_T_CNT_S;
-      t_cnt_r = max(t_cnt_r - 1, min_t_cnt);
-      max_t_cnt = MAX_T_CNT;
+    if(MF.FLAG.TURN_RI){
+      t_cnt_r = max(t_cnt_r - 3, min_t_cnt);
+    }
+    else if(MF.FLAG.TURN_RO){
+      t_cnt_r = min(t_cnt_r + 3, MAX_T_CNT);
     }
     //----左旋回処理----
-    else if(MF.FLAG.TURN_L){
+    else if(MF.FLAG.TURN_LI){
       max_t_cnt = MAX_T_CNT_S;
-      t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
-      max_t_cnt = MAX_T_CNT;
+      t_cnt_r = min(t_cnt_r + 3, max_t_cnt);
+    }
+    else if(MF.FLAG.TURN_LO){
+      t_cnt_r = max(t_cnt_r - 3, MAX_T_CNT);
     }
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
