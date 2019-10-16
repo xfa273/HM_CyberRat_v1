@@ -22,7 +22,7 @@
 #define PULSE_ROT_L90       145   //左90度回転用パルス数 145
 #define PULSE_ROT_180       295   //180度回転用パルス数 289
 #define PULSE_AP            7    //助走パルス数
-#define PULSE_TUR_OUT       243   //旋回用外輪パルス数
+#define PULSE_TUR_OUT       242   //旋回用外輪パルス数
 #define PULSE_SETPOS_BACK   300   //後ろ壁に当てるために下がるパルス数
 #define PULSE_SETPOS_SET    110    //後ろ壁から中央までのパルス数
 //----テーブルカウンタ関連----
@@ -35,8 +35,8 @@
 
 //----動作方向関連----
 #define MT_FWD_L  GPIO_PIN_RESET    //CW/CCWで前に進む出力（左）
-#define MT_BACK_L GPIO_PIN_SET  //CW/CCWで後ろに進む出力（左）
-#define MT_FWD_R  GPIO_PIN_SET  //CW/CCWで前に進む出力（右）
+#define MT_BACK_L GPIO_PIN_SET      //CW/CCWで後ろに進む出力（左）
+#define MT_FWD_R  GPIO_PIN_SET      //CW/CCWで前に進む出力（右）
 #define MT_BACK_R GPIO_PIN_RESET    //CW/CCWで後ろに進む出力（右）
 
 

@@ -135,11 +135,13 @@ void rotate_180(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_R90(void){
 
-  MF.FLAG.CTRL = 0;                   //制御を無効にする
-  driveU(PULSE_AP);                   //助走パルス分だけ等速で直進する
-  driveSR(PULSE_TUR_OUT);             //指定パルス分スラロームで右旋回する
-  driveU(PULSE_AP);                   //助走パルス分だけ等速で直進する
+  driveU(PULSE_AP);
+  MF.FLAG.CTRL = 0;
+  driveSR(PULSE_TUR_OUT);
+  MF.FLAG.CTRL = 1;
+  driveU(PULSE_AP);
   get_wall_info();
+
 }
 
 
@@ -151,10 +153,11 @@ void turn_R90(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_L90(void){
 
-  MF.FLAG.CTRL = 0;                   //制御を無効にする
-  driveU(PULSE_AP);                   //助走パルス分だけ等速で直進する
-  driveSL(PULSE_TUR_OUT);             //指定パルス分スラロームで右旋回する
-  driveU(PULSE_AP);                   //助走パルス分だけ等速で直進する
+  driveU(PULSE_AP);
+  MF.FLAG.CTRL = 0;
+  driveSL(PULSE_TUR_OUT);
+  MF.FLAG.CTRL = 1;
+  driveU(PULSE_AP);
   get_wall_info();
 }
 
@@ -313,10 +316,12 @@ void driveSR(uint16_t dist_out){
   while(pulse_l < dist_out*2);
 
   drive_stop();
-  MF.FLAG.TURN_RO = 0;
 
   t_cnt_r = MAX_T_CNT;
   t_cnt_l = MAX_T_CNT;
+
+  MF.FLAG.TURN_RO = 0;
+
 }
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
@@ -350,11 +355,14 @@ void driveSL(uint16_t dist_out){
   while(pulse_r < dist_out*2);
 
   drive_stop();
-  MF.FLAG.TURN_LO = 0;
 
   t_cnt_r = MAX_T_CNT;
   t_cnt_l = MAX_T_CNT;
+
+  MF.FLAG.TURN_LO = 0;
+
 }
+
 /*==========================================================
     初期化関数・設定関数・その他関数
 ==========================================================*/
