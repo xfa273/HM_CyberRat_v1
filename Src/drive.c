@@ -135,6 +135,7 @@ void rotate_180(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_R90(void){
 
+  MF.FLAG.CTRL = 1;
   driveU(PULSE_AP);
   MF.FLAG.CTRL = 0;
   driveSR(PULSE_TUR_OUT);
@@ -153,6 +154,7 @@ void turn_R90(void){
 //+++++++++++++++++++++++++++++++++++++++++++++++
 void turn_L90(void){
 
+  MF.FLAG.CTRL = 1;
   driveU(PULSE_AP);
   MF.FLAG.CTRL = 0;
   driveSL(PULSE_TUR_OUT);
