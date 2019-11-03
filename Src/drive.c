@@ -140,7 +140,7 @@ void turn_R90(void){
   MF.FLAG.CTRL = 0;
   driveSR(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP);
+  driveU(PULSE_AP*2);
   get_wall_info();
 
 }
@@ -159,7 +159,7 @@ void turn_L90(void){
   MF.FLAG.CTRL = 0;
   driveSL(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP);
+  driveU(PULSE_AP*2);
   get_wall_info();
 }
 
@@ -315,7 +315,7 @@ void driveSR(uint16_t dist_out){
   MF.FLAG.TURN_RI = 0;
   MF.FLAG.TURN_RO = 1;
 
-  while(pulse_l < dist_out*2);
+  while(pulse_l < dist_out);
 
   drive_stop();
 
@@ -354,7 +354,7 @@ void driveSL(uint16_t dist_out){
   MF.FLAG.TURN_LI = 0;//加速・減速・デフォルトインターバルフラグをリセット、右スラロームフラグをセット
   MF.FLAG.TURN_LO = 1;
 
-  while(pulse_r < dist_out*2);
+  while(pulse_r < dist_out);
 
   drive_stop();
 

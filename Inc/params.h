@@ -17,14 +17,14 @@
     走行系
 ------------------------------------------------------------*/
 //----走行パルス関連----
-#define PULSE_SEC_HALF      205   //半区画走行用パルス。2倍すると1区画分に 208
-#define PULSE_ROT_R90       156   //右90度回転用パルス数 145
-#define PULSE_ROT_L90       156   //左90度回転用パルス数 145
-#define PULSE_ROT_180       308   //180度回転用パルス数 289
-#define PULSE_AP            7    //助走パルス数
-#define PULSE_TUR_OUT       255   //旋回用外輪パルス数
+#define PULSE_SEC_HALF      220   //半区画走行用パルス。2倍すると1区画分に 208
+#define PULSE_ROT_R90       154   //右90度回転用パルス数 145
+#define PULSE_ROT_L90       154   //左90度回転用パルス数 145
+#define PULSE_ROT_180       307   //180度回転用パルス数 289
+#define PULSE_AP            46    //助走パルス数
+#define PULSE_TUR_OUT       359   //旋回用外輪パルス数
 #define PULSE_SETPOS_BACK   300   //後ろ壁に当てるために下がるパルス数
-#define PULSE_SETPOS_SET    106    //後ろ壁から中央までのパルス数
+#define PULSE_SETPOS_SET    103    //後ろ壁から中央までのパルス数
 //----テーブルカウンタ関連----
 #define MAX_T_CNT PULSE_SEC_HALF  //テーブルカウンタの最大値
 #define MIN_T_CNT 0               //テーブルカウンタの最小値
@@ -45,16 +45,16 @@
     センサ系
 ------------------------------------------------------------*/
 //----壁判断閾値（しきい値）----
-#define WALL_BASE_FR  400    //前壁右センサ
-#define WALL_BASE_FL  400    //前壁左センサ
-#define WALL_BASE_R   300   //右壁センサ
-#define WALL_BASE_L   300   //左壁センサ
+#define WALL_BASE_FR  300    //前壁右センサ
+#define WALL_BASE_FL  300    //前壁左センサ
+#define WALL_BASE_R   200   //右壁センサ
+#define WALL_BASE_L   200   //左壁センサ
 
 //----制御閾値（しきい値）----
 #define CTRL_BASE_L   10   //左制御閾値
 #define CTRL_BASE_R   10   //右制御閾値
 #define CTRL_MAX      500000   //制御量上限値
-#define CTRL_CONT     0.3F  //比例制御係数
+#define CTRL_CONT     0.35F  //比例制御係数
 
 //----赤外線（赤色）LED発光待機時間（単位はマイクロ秒）
 #define IR_WAIT_US  15

@@ -235,7 +235,7 @@ int main(void)
 
                       get_base();     //壁制御のための基準値取得
 
-                      searchB();      //探索走行行き
+                      searchC();      //探索走行行き
                       HAL_Delay(500);
 
                       goal_x = goal_y = 0;        //ゴール座標の入れ替え
@@ -259,7 +259,52 @@ int main(void)
                       searchC();      //最短走行行き
                       HAL_Delay(500);
 
+                      int set_pos =0;
+
+                      if(ad_fr>=350 && ad_fl>=350){
+                        half_sectionA();
+                        half_sectionD();
+                        set_pos =1;
+                      }else{
+                        set_pos =0;
+                      }
+
+                      if(ad_fr>=350 && ad_fl>=350){
+                        half_sectionA();
+                        half_sectionD();
+                        set_pos =2;
+                      }
+
+                      if(ad_fr>=350 && ad_fl>=350 && ad_r>=350){    //前壁と左壁が確実に有る場合
+                        rotate_L90();           //左回転
+                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
+                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
+                        drive_wait();           //機体が安定するまで待機
+                        rotate_L90();           //左回転
+                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
+                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
+                        drive_wait();           //機体が安定するまで待機
+                      }else if(ad_fr>=350 && ad_fl>=350 && ad_l>=350){    //それ以外で前壁と右壁が確実に有る場合
+                        rotate_R90();           //右回転
+                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
+                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
+                        drive_wait();           //機体が安定するまで待機
+                        rotate_R90();           //右回転
+                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
+                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
+                        drive_wait();           //機体が安定するまで待機
+                      }
+
                       goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+                      if(set_pos==1){
+                        half_sectionA();
+                        half_sectionD();
+                      }else if(set_pos==2){
+                        half_sectionA();
+                        one_sectionU();
+                        half_sectionD();
+                      }
 
                       searchC();      //最短走行帰り
 
@@ -345,12 +390,12 @@ int main(void)
       set_position(0);
       drive_wait();
 
-      searchC();      //最短走行行き
+      searchB();      //最短走行行き
       HAL_Delay(500);
 
       goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-      searchC();      //最短走行帰り
+      searchB();      //最短走行帰り
 
 
 
