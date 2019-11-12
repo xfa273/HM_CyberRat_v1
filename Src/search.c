@@ -148,9 +148,11 @@ void searchB(void){
   do{
     //----進行----
     switch(route[r_cnt++]){         //route配列によって進行を決定。経路カウンタを進める
+
       //----前進----
       case 0x88:
-        one_sectionU();             //一区画分等速で前進する
+
+        one_sectionU();
         break;
       //----右折----
       case 0x44:
@@ -241,7 +243,24 @@ void searchC(void){
     switch(route[r_cnt++]){         //route配列によって進行を決定。経路カウンタを進める
       //----前進----
       case 0x88:
-        one_sectionU();             //一区画分等速で前進する
+
+        if(route[r_cnt+1]==0x88 && MF.FLAG.SCND==1){
+          MF.FLAG.SPD_UP = 1;
+          MF.FLAG.SPD_HIGH = 1;
+        }else{
+          MF.FLAG.SPD_UP = 0;
+        }
+
+        if(MF.FLAG.SPD_HIGH==1 && MF.FLAG.SPD_UP==1){
+          half_sectionA();
+          half_sectionA();
+        }else if(MF.FLAG.SPD_HIGH==1 && MF.FLAG.SPD_UP==0){
+          one_sectionD();
+          MF.FLAG.SPD_HIGH=0;
+        }else{
+          one_sectionU();
+        }
+
         break;
       //----右折----
       case 0x44:

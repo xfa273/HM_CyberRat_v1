@@ -48,6 +48,19 @@ void half_sectionD(void){
 
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
+//one_sectionD
+//  1区間減速しながら走行する
+// 引数：なし
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void one_sectionD(void){
+
+  MF.FLAG.CTRL = 1;                   //制御を有効にする
+  driveD(PULSE_SEC_HALF*2);             //半区画のパルス分減速しながら走行。走行後は停止する
+}
+
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
 //one_section
 // 1区画分進んで停止する。1区画走行用
 // 引数：なし
@@ -207,7 +220,12 @@ void driveA(uint16_t dist){
   MF.FLAG.DECL = 0;
   MF.FLAG.DEF = 0;
   MF.FLAG.ACCL = 1;                   //減速・デフォルトインターバルフラグをクリア，加速フラグをセット
-  drive_reset_t_cnt();                //テーブルカウンタをリセット
+  if(MF.FLAG.SPD_HIGH){
+
+  }else{
+    drive_reset_t_cnt();                //テーブルカウンタをリセット
+  }
+
   drive_start();                      //走行開始
 
   //----走行----
@@ -242,7 +260,10 @@ void driveD(uint16_t dist){
   while((pulse_l < dist) || (pulse_r < dist));      //左右のモータが減速分のパルス以上進むまで待機
 
   //====走行終了====
-  drive_stop();
+  if(MF.FLAG.SPD_HIGH==1){
+  }else{
+    drive_stop();
+  }
 }
 
 

@@ -159,248 +159,162 @@ int main(void)
         break;
 
       case 1:
-
-
-        // 超新地で最短走行
-
-                drive_enable_motor();
-
-                MF.FLAG.SCND = 1;       //二次走行フラグをセット
-
-                                      rotate_R90();       //ケツ当て
-                                      drive_wait();
-                                      set_position(0);
-                                      drive_wait();
-                                      rotate_L90();
-                                      drive_wait();
-                                      set_position(0);
-                                      drive_wait();
-
-                                      searchB();      //最短走行行き
-                                      HAL_Delay(500);
-
-                                      goal_x = goal_y = 0;        //ゴール座標の入れ替え
-
-                                      searchB();      //最短走行帰り
-
-                                      drive_disable_motor();      //ステッピングモータの励磁を切る
-
-                                      break;
-      case 2:
-
-        // スラロームで最短走行
-
+        // スラロームで探索後、最短走行
         drive_enable_motor();
+
+        MF.FLAG.SCND = 0;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
+
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
+
+        get_base();     //壁制御のための基準値取得
+
+        searchC();      //探索走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        searchC();      //探索走行帰り
+
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
         MF.FLAG.SCND = 1;       //二次走行フラグをセット
 
-                              rotate_R90();       //ケツ当て
-                              drive_wait();
-                              set_position(0);
-                              drive_wait();
-                              rotate_L90();
-                              drive_wait();
-                              set_position(0);
-                              drive_wait();
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
-                              searchC();      //最短走行行き
-                              HAL_Delay(500);
+        searchC();      //最短走行行き
+        HAL_Delay(500);
 
-                              goal_x = goal_y = 0;        //ゴール座標の入れ替え
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-                              searchC();      //最短走行帰り
+        searchC();      //最短走行帰り
 
-                              drive_disable_motor();      //ステッピングモータの励磁を切る
+        drive_disable_motor();
+        break;
 
-                              break;
-
-      case 3:
-
-      // スラロームで探索後、最短走行
-
+      case 2:
         drive_enable_motor();
 
-                      MF.FLAG.SCND = 0;
-                      goal_x = GOAL_X;        //ゴール座標の設定
-                      goal_y = GOAL_Y;
+        MF.FLAG.SCND = 1;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
-                      rotate_R90();       //ケツ当て
-                      drive_wait();
-                      set_position(0);
-                      drive_wait();
-                      rotate_L90();
-                      drive_wait();
-                      set_position(0);
-                      drive_wait();
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
-                      get_base();     //壁制御のための基準値取得
+        get_base();     //壁制御のための基準値取得
 
-                      searchC();      //探索走行行き
-                      HAL_Delay(500);
+        searchC();      //探索走行行き
+        HAL_Delay(500);
 
-                      goal_x = goal_y = 0;        //ゴール座標の入れ替え
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-                      searchC();      //探索走行帰り
+        searchC();      //探索走行帰り
 
-                      goal_x = GOAL_X;        //ゴール座標の設定
-                      goal_y = GOAL_Y;
+        drive_disable_motor();
+        break;
 
-                      MF.FLAG.SCND = 1;       //二次走行フラグをセット
+      case 3:
+        drive_enable_motor();
 
-                      rotate_R90();       //ケツ当て
-                      drive_wait();
-                      set_position(0);
-                      drive_wait();
-                      rotate_L90();
-                      drive_wait();
-                      set_position(0);
-                      drive_wait();
+        MF.FLAG.SCND = 0;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
-                      searchC();      //最短走行行き
-                      HAL_Delay(500);
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
-                      int set_pos =0;
+        get_base();     //壁制御のための基準値取得
 
-                      if(ad_fr>=350 && ad_fl>=350){
-                        half_sectionA();
-                        half_sectionD();
-                        set_pos =1;
-                      }else{
-                        set_pos =0;
-                      }
+        searchC();      //探索走行行き
+        HAL_Delay(500);
 
-                      if(ad_fr>=350 && ad_fl>=350){
-                        half_sectionA();
-                        half_sectionD();
-                        set_pos =2;
-                      }
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-                      if(ad_fr>=350 && ad_fl>=350 && ad_r>=350){    //前壁と左壁が確実に有る場合
-                        rotate_L90();           //左回転
-                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
-                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
-                        drive_wait();           //機体が安定するまで待機
-                        rotate_L90();           //左回転
-                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
-                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
-                        drive_wait();           //機体が安定するまで待機
-                      }else if(ad_fr>=350 && ad_fl>=350 && ad_l>=350){    //それ以外で前壁と右壁が確実に有る場合
-                        rotate_R90();           //右回転
-                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
-                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
-                        drive_wait();           //機体が安定するまで待機
-                        rotate_R90();           //右回転
-                        drive_wait();           //機体が安定するまで待機，drive.h に定義あり
-                        set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
-                        drive_wait();           //機体が安定するまで待機
-                      }
+        searchC();      //探索走行帰り
 
-                      goal_x = goal_y = 0;        //ゴール座標の入れ替え
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
-                      if(set_pos==1){
-                        half_sectionA();
-                        half_sectionD();
-                      }else if(set_pos==2){
-                        half_sectionA();
-                        one_sectionU();
-                        half_sectionD();
-                      }
+        MF.FLAG.SCND = 1;       //二次走行フラグをセット
 
-                      searchC();      //最短走行帰り
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
-                      drive_disable_motor();      //ステッピングモータの励磁を切る
+        searchC();      //最短走行行き
+        HAL_Delay(500);
 
-                      break;
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-                break;
+        searchC();      //最短走行帰り
 
+        drive_disable_motor();
         break;
 
       case 4:
+        drive_enable_motor();
 
-        // スラロームで最短走行
+        MF.FLAG.SCND = 1;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
-                drive_enable_motor();
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
-                MF.FLAG.SCND = 1;       //二次走行フラグをセット
+        get_base();     //壁制御のための基準値取得
 
-                                      rotate_R90();       //ケツ当て
-                                      drive_wait();
-                                      set_position(0);
-                                      drive_wait();
-                                      rotate_L90();
-                                      drive_wait();
-                                      set_position(0);
-                                      drive_wait();
+        searchC();      //探索走行行き
+        HAL_Delay(500);
 
-                                      searchB();      //最短走行行き
-                                      HAL_Delay(500);
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-                                      goal_x = goal_y = 0;        //ゴール座標の入れ替え
+        searchC();      //探索走行帰り
 
-                                      searchB();      //最短走行帰り
-
-                                      drive_disable_motor();      //ステッピングモータの励磁を切る
-
-                                      break;
-
-
+        drive_disable_motor();
+        break;
 
       case 5:
 
-      // 超新地で探索後、最短走行、その後スラロームで最短走行
-
-      drive_enable_motor();
-
-      MF.FLAG.SCND = 0;
-      goal_x = GOAL_X;        //ゴール座標の設定
-      goal_y = GOAL_Y;
-
-      rotate_R90();       //ケツ当て
-      drive_wait();
-      set_position(0);
-      drive_wait();
-      rotate_L90();
-      drive_wait();
-      set_position(0);
-      drive_wait();
-
-      get_base();     //壁制御のための基準値取得
-
-      searchB();      //探索走行行き
-      HAL_Delay(500);
-
-      goal_x = goal_y = 0;        //ゴール座標の入れ替え
-
-      MF.FLAG.SCND = 1;       //二次走行フラグをセット
-
-      searchB();      //探索走行帰り
-
-      goal_x = GOAL_X;        //ゴール座標の設定
-      goal_y = GOAL_Y;
-
-      MF.FLAG.SCND = 1;       //二次走行フラグをセット
-
-      rotate_R90();       //ケツ当て
-      drive_wait();
-      set_position(0);
-      drive_wait();
-      rotate_L90();
-      drive_wait();
-      set_position(0);
-      drive_wait();
-
-      searchB();      //最短走行行き
-      HAL_Delay(500);
-
-      goal_x = goal_y = 0;        //ゴール座標の入れ替え
-
-      searchB();      //最短走行帰り
-
-
-
-
-      break;
 
       case 6:
         //----�?スト走�?----

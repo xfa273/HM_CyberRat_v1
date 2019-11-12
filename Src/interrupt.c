@@ -48,6 +48,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
     }
     //----加速処理----
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
+      if(MF.FLAG.SPD_HIGH){
+        max_t_cnt = MAX_T_CNT_UP;
+      }
       t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
     }
     //----右旋回処理----
@@ -93,6 +96,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
     }
     //----加速処理----
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
+      if(MF.FLAG.SPD_HIGH){
+              max_t_cnt = MAX_T_CNT_UP;
+            }
       t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
     }
     //----右旋回処理----
@@ -162,20 +168,33 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       case 2:
         //制御フラグがあれば制御
         if(MF.FLAG.CTRL){
+
           //比例制御値を一次保存する変数を宣言し0で初期化
           int16_t dl_tmp = 0, dr_tmp = 0;
           //基準値からの差を見る
           dif_l = (int32_t) ad_l - base_l;
           dif_r = (int32_t) ad_r - base_r;
 
-          if(CTRL_BASE_L < dif_l){              //制御の判断
-            dl_tmp += CTRL_CONT * dif_l;        //比例制御値を決定
-            dr_tmp += -1 * CTRL_CONT * dif_l;   //比例制御値を決定
+          if(MF.FLAG.SPD_HIGH){
+            if(CTRL_BASE_L < dif_l){              //制御の判断
+              dl_tmp += CTRL_CONT_S * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_S * dif_l;   //比例制御値を決定
+            }
+            if(CTRL_BASE_R < dif_r){
+              dl_tmp += -1 * CTRL_CONT_S * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_S * dif_r;        //比例制御値を決定
+            }
+          }else{
+            if(CTRL_BASE_L < dif_l){              //制御の判断
+              dl_tmp += CTRL_CONT * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT * dif_l;   //比例制御値を決定
+            }
+            if(CTRL_BASE_R < dif_r){
+              dl_tmp += -1 * CTRL_CONT * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT * dif_r;        //比例制御値を決定
+            }
           }
-          if(CTRL_BASE_R < dif_r){
-            dl_tmp += -1 * CTRL_CONT * dif_r;   //比例制御値を決定
-            dr_tmp += CTRL_CONT * dif_r;        //比例制御値を決定
-          }
+
 
           //一次保存した制御比例値をdlとdrに反映させる
           dl = max(min(CTRL_MAX, dl_tmp), -1 * CTRL_MAX);

@@ -36,12 +36,12 @@ typedef union {         //共用体の宣言
     uint16_t ACCL:1;    //加速フラグ(B4)
     uint16_t DECL:1;    //減速フラグ(B5)
     uint16_t DEF:1;     //デフォルトインターバルフラグ(B6)
-    uint16_t TURN_RI:1;  //右旋回(B7)
-    uint16_t TURN_LI:1;  //左旋回(B8)
-    uint16_t TURN_RO:1;    //予備ビット(B9)
-    uint16_t TURN_LO:1;   //予備ビット(B10)
-    uint16_t RSV11:1;   //予備ビット(B11)
-    uint16_t RSV12:1;   //予備ビット(B12)
+    uint16_t TURN_RI:1;  //右旋回進入(B7)
+    uint16_t TURN_LI:1;  //左旋回進入
+    uint16_t TURN_RO:1;  //右旋回脱出
+    uint16_t TURN_LO:1;  //左旋回脱出
+    uint16_t SPD_UP:1;   //既知区間加速
+    uint16_t SPD_HIGH:1;   //既知区間状態
     uint16_t RSV13:1;   //予備ビット(B13)
     uint16_t RSV14:1;   //予備ビット(B14)
     uint16_t RSV15:1;   //予備ビット(B15)
