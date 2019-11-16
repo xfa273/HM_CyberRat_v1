@@ -229,6 +229,7 @@ void searchC(void){
 
   //====前に壁が無い想定で問答無用で前進====
   half_sectionA();
+  r_cnt++;
   adv_pos();
   write_map();
 
@@ -244,20 +245,28 @@ void searchC(void){
       //----前進----
       case 0x88:
 
-        if(route[r_cnt+1]==0x88 && MF.FLAG.SCND==1){
+        if(route[r_cnt]==0x88 && MF.FLAG.SCND==1 && MF.FLAG.KNOWN==1){
           MF.FLAG.SPD_UP = 1;
-          MF.FLAG.SPD_HIGH = 1;
+          spd_high = 1;
+        }else if(MF.FLAG.SPD_UP==1 && spd_high==1){
+          MF.FLAG.SPD_UP = 0;
+          spd_high = 1;
         }else{
           MF.FLAG.SPD_UP = 0;
+          spd_high = 0;
         }
 
-        if(MF.FLAG.SPD_HIGH==1 && MF.FLAG.SPD_UP==1){
+        if(spd_high==1 && MF.FLAG.SPD_UP==1){
           half_sectionA();
           half_sectionA();
-        }else if(MF.FLAG.SPD_HIGH==1 && MF.FLAG.SPD_UP==0){
+          //one_sectionU();
+        }else if(spd_high==1 && MF.FLAG.SPD_UP==0){
           one_sectionD();
-          MF.FLAG.SPD_HIGH=0;
+          //one_sectionU();
+          MF.FLAG.SPD_UP = 0;
+          spd_high = 0;
         }else{
+
           one_sectionU();
         }
 
