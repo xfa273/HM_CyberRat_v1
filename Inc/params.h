@@ -33,9 +33,7 @@
 #define MAX_T_CNT_UP_2 PULSE_SEC_HALF*5   //既知区間加速用カウンタの最大値(2)
 #define MAX_T_CNT_UP_3 PULSE_SEC_HALF*7   //既知区間加速用カウンタの最大値(3)
 
-#define MAX_T_CNT_H 1500+PULSE_SEC_HALF     //高速モード時のテーブルカウンタの最大値
-#define MAX_T_CNT_S_H 1500+PULSE_SEC_HALF*7  //高速モード時のスラローム用のカウンタの最大値
-#define MAX_T_CNT_UP_H 1500+PULSE_SEC_HALF*3   //高速モード時の既知区間加速用カウンタの最大値
+
 //----タイマ関連----
 #define DEFAULT_INTERVAL  2500    //デフォルトのインターバル
 
@@ -52,8 +50,8 @@
     センサ系
 ------------------------------------------------------------*/
 //----壁判断閾値（しきい値）----
-#define WALL_BASE_FR  375    //前壁右センサ
-#define WALL_BASE_FL  375    //前壁左センサ
+#define WALL_BASE_FR  360    //前壁右センサ
+#define WALL_BASE_FL  360    //前壁左センサ
 #define WALL_BASE_R   350   //右壁センサ
 #define WALL_BASE_L   350   //左壁センサ
 
@@ -62,7 +60,9 @@
 #define CTRL_BASE_R   10   //右制御閾値
 #define CTRL_MAX      500000   //制御量上限値
 #define CTRL_CONT     0.24F  //比例制御係数
-#define CTRL_CONT_S   0.1F
+#define CTRL_CONT_K_1   0.12F   //既知区間加速(1)の比例制御係数
+#define CTRL_CONT_K_2   0.1F    //既知区間加速(2)の比例制御係数
+#define CTRL_CONT_K_3   0.07F   //既知区間加速(3)の比例制御係数
 
 //----赤外線（赤色）LED発光待機時間（単位はマイクロ秒）
 #define IR_WAIT_US  15

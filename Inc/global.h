@@ -29,7 +29,7 @@ MF.FLAG.DECL = 1;とメンバを指定して単体で変更することも出来
 typedef union {         //共用体の宣言
   uint16_t FLAGS;
   struct ms_flags{      //構造体の宣言
-    uint16_t RSV0:1;    //予備ビット(B0)   (:1は1ビット分の意味，ビットフィールド)
+    uint16_t KNOWN_F:1;    //4区画既知区間加速(B0)   (:1は1ビット分の意味，ビットフィールド)
     uint16_t SCND:1;    //二次走行フラグ(B1)
     uint16_t RSV2:1;    //予備ビット(B2)
     uint16_t CTRL:1;    //制御フラグ(B3)

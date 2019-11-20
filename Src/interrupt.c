@@ -197,14 +197,32 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
           dif_l = (int32_t) ad_l - base_l;
           dif_r = (int32_t) ad_r - base_r;
 
-          if(spd_high==1){
+          if(spd_high==1 && MF.FLAG.KNOWN_1==1){
             if(CTRL_BASE_L < dif_l){              //制御の判断
-              dl_tmp += CTRL_CONT_S * dif_l;        //比例制御値を決定
-              dr_tmp += -1 * CTRL_CONT_S * dif_l;   //比例制御値を決定
+              dl_tmp += CTRL_CONT_K_1 * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_K_1 * dif_l;   //比例制御値を決定
             }
             if(CTRL_BASE_R < dif_r){
-              dl_tmp += -1 * CTRL_CONT_S * dif_r;   //比例制御値を決定
-              dr_tmp += CTRL_CONT_S * dif_r;        //比例制御値を決定
+              dl_tmp += -1 * CTRL_CONT_K_1 * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_K_1 * dif_r;        //比例制御値を決定
+            }
+          }else if(spd_high==1 && MF.FLAG.KNOWN_2==1){
+            if(CTRL_BASE_L < dif_l){              //制御の判断
+              dl_tmp += CTRL_CONT_K_2 * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_K_2 * dif_l;   //比例制御値を決定
+            }
+            if(CTRL_BASE_R < dif_r){
+              dl_tmp += -1 * CTRL_CONT_K_2 * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_K_2 * dif_r;        //比例制御値を決定
+            }
+          }else if(spd_high==1 && MF.FLAG.KNOWN_3==1){
+            if(CTRL_BASE_L < dif_l){              //制御の判断
+              dl_tmp += CTRL_CONT_K_3 * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_K_3 * dif_l;   //比例制御値を決定
+            }
+            if(CTRL_BASE_R < dif_r){
+              dl_tmp += -1 * CTRL_CONT_K_3 * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_K_3 * dif_r;        //比例制御値を決定
             }
           }else{
             if(CTRL_BASE_L < dif_l){              //制御の判断

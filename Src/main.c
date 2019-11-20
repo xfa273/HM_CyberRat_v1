@@ -292,6 +292,31 @@ int main(void)
 
         searchC();      //最短走行帰り
 
+
+        MF.FLAG.SCND = 1;
+        MF.FLAG.KNOWN = 1;
+        MF.FLAG.KNOWN_F = 1;  //  既知区間加速（別テーブル）
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
+
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
+
+        get_base();     //壁制御のための基準値取得
+
+        searchC();      //最短走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        searchC();      //最短走行帰り
+
         drive_disable_motor();
         break;
 
@@ -415,11 +440,38 @@ int main(void)
         searchC();      //最短走行帰り
 
         drive_disable_motor();
-        break;    
+        break;
+
       case 6:
-        //----�?スト走�?----
-        printf("Test Run.\n");
-        test_run();       //test_run(); は drive.c で定義されて�?�?
+        // スラロームで最短走行(最高3倍速)
+        drive_enable_motor();
+
+        MF.FLAG.SCND = 1;
+        MF.FLAG.KNOWN = 1;
+        MF.FLAG.KNOWN_F = 1;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
+
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
+
+        get_base();     //壁制御のための基準値取得
+
+        searchC();      //最短走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        searchC();      //最短走行帰り
+
+        drive_disable_motor();
+
         break;
 
       case 7:
