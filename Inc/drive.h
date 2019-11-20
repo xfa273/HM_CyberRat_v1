@@ -82,12 +82,16 @@ void driveA(uint16_t);        //加速走行
 void driveD(uint16_t);        //減速走行
 void driveU(uint16_t);        //等速走行（前の速度を維持）
 void driveC(uint16_t);        //デフォルトインターバルで走行
+void driveSR(uint16_t);
+void driveSL(uint16_t);
 
 //----上位関数----
 void half_sectionA(void);     //加速半区画
 void half_sectionD(void);     //減速半区画
+void half_sectionU(void);
 void one_section(void);       //加減速一区画
 void one_sectionU(void);      //等速一区画
+void one_sectionA(void);
 void one_sectionD(void);
 void rotate_R90(void);        //右90回転
 void rotate_L90(void);        //左90回転

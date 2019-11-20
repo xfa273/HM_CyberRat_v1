@@ -46,6 +46,19 @@ void half_sectionD(void){
   driveD(PULSE_SEC_HALF);             //半区画のパルス分減速しながら走行。走行後は停止する
 }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//one_sectionA
+// 半区画分加速しながら走行する
+// 引数：なし
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void one_sectionA(void){
+
+  MF.FLAG.CTRL = 1;                   //制御を有効にする
+  driveA(PULSE_SEC_HALF*2);             //半区画のパルス分加速しながら走行。走行後は停止しない
+  get_wall_info();                    //壁情報を取得，片壁制御の有効・無効の判断
+}
+
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
 //one_sectionD
@@ -87,6 +100,18 @@ void one_sectionU(void){
   get_wall_info();                    //壁情報を取得
 }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//one_sectionU
+// 等速で1区画分進む
+// 引数：なし
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void half_sectionU(void){
+
+  MF.FLAG.CTRL = 1;                   //制御を有効にする
+  driveU(PULSE_SEC_HALF);             //半区画のパルス分等速走行。走行後は停止しない
+  get_wall_info();                    //壁情報を取得
+}
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
 //rotate_R90
@@ -153,7 +178,7 @@ void turn_R90(void){
   MF.FLAG.CTRL = 0;
   driveSR(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP*2);
+  driveU(PULSE_AP*3.7);
   get_wall_info();
 
 }
@@ -172,7 +197,7 @@ void turn_L90(void){
   MF.FLAG.CTRL = 0;
   driveSL(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP*2);
+  driveU(PULSE_AP*3.7);
   get_wall_info();
 }
 
@@ -220,7 +245,7 @@ void driveA(uint16_t dist){
   MF.FLAG.DECL = 0;
   MF.FLAG.DEF = 0;
   MF.FLAG.ACCL = 1;                   //減速・デフォルトインターバルフラグをクリア，加速フラグをセット
-  if(MF.FLAG.SPD_HIGH){
+  if(spd_high==1){
 
   }else{
     drive_reset_t_cnt();                //テーブルカウンタをリセット
@@ -249,21 +274,23 @@ void driveD(uint16_t dist){
   MF.FLAG.ACCL = 0;                   //加速・減速・デフォルトインターバルフラグをクリア
   drive_start();                      //痩躯開始
 
-  int16_t c_pulse = dist - (t_cnt_l - min_t_cnt);     //等速走行距離 = 総距離 - 減速に必要な距離
-  if(c_pulse > 0){
-    //----等速走行----
-    while((pulse_l < c_pulse) || (pulse_r < c_pulse));  //左右のモータが等速分のパルス以上進むまで待機
-  }
-
-  //----減速走行----
-  MF.FLAG.DECL = 1;                   //減速フラグをセット
-  while((pulse_l < dist) || (pulse_r < dist));      //左右のモータが減速分のパルス以上進むまで待機
-
-  //====走行終了====
-  if(MF.FLAG.SPD_HIGH==1){
+  if(spd_high==1){
+    MF.FLAG.DECL = 1;                   //減速フラグをセット
+    while((pulse_l < dist) || (pulse_r < dist));      //左右のモータが減速分のパルス以上進むまで待機
   }else{
-    drive_stop();
+    int16_t c_pulse = dist - (t_cnt_l - min_t_cnt);     //等速走行距離 = 総距離 - 減速に必要な距離
+    if(c_pulse > 0){
+      //----等速走行----
+      while((pulse_l < c_pulse) || (pulse_r < c_pulse));  //左右のモータが等速分のパルス以上進むまで待機
+    }
+
+    //----減速走行----
+    MF.FLAG.DECL = 1;                   //減速フラグをセット
+    while((pulse_l < dist) || (pulse_r < dist));      //左右のモータが減速分のパルス以上進むまで待機
   }
+  //====走行終了====
+
+    drive_stop();
 }
 
 

@@ -40,11 +40,11 @@ typedef union {         //共用体の宣言
     uint16_t TURN_LI:1;  //左旋回進入
     uint16_t TURN_RO:1;  //右旋回脱出
     uint16_t TURN_LO:1;  //左旋回脱出
-    uint16_t SPD_UP:1;   //既知区間加速
-    uint16_t SPD_HIGH:1;   //既知区間状態
-    uint16_t HIGH_MODE:1;   //高速モード
-    uint16_t KNOWN:1;   //既知区間加速ON
-    uint16_t RSV15:1;   //予備ビット(B15)
+    uint16_t SPD_UP:1;   //既知区間加速発動
+    uint16_t KNOWN_1:1;  //既知区間加速(1)
+    uint16_t KNOWN_2:1;  //既知区間加速(2)
+    uint16_t KNOWN_3:1;  //既知区間加速(3)
+    uint16_t KNOWN:1;    //既知区間加速共通
   }FLAG;
 } mouse_flags;
 

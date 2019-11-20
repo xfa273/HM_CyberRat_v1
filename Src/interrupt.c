@@ -43,52 +43,43 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 
     //----減速処理----
     if(MF.FLAG.DECL){                 //減速フラグが立っている場合
-      t_cnt_l = max(t_cnt_l - 1, min_t_cnt);
+      if(spd_high==1 && MF.FLAG.KNOWN_1){
+        t_cnt_l = max(t_cnt_l - 1, MAX_T_CNT);
+      }else if(spd_high==1 && MF.FLAG.KNOWN_2){
+        t_cnt_l = max(t_cnt_l - 2, MAX_T_CNT);
+      }else if(spd_high==1 && MF.FLAG.KNOWN_3){
+        t_cnt_l = max(t_cnt_l - 3, MAX_T_CNT);
+      }else{
+        t_cnt_l = max(t_cnt_l - 1, MIN_T_CNT);
+      }
     }
     //----加速処理----
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
-      if(spd_high==1){
-        if(MF.FLAG.HIGH_MODE){
-          max_t_cnt = MAX_T_CNT_UP_H;
-        }else{
-          max_t_cnt = MAX_T_CNT_UP;
-        }
+      if(spd_high==1 && MF.FLAG.KNOWN_1==1){
+        t_cnt_l = min(t_cnt_l + 1,MAX_T_CNT_UP_1 );
+      }else if(spd_high==1 && MF.FLAG.KNOWN_2==1){
+        t_cnt_l = min(t_cnt_l + 2,MAX_T_CNT_UP_2 );
+      }else if(spd_high==1 && MF.FLAG.KNOWN_3==1){
+        t_cnt_l = min(t_cnt_l + 3,MAX_T_CNT_UP_3 );
+      }else{
+        t_cnt_l = min(t_cnt_l + 1, MAX_T_CNT);
       }
-      t_cnt_l = min(t_cnt_l + 1, max_t_cnt);
     }
     //----右旋回処理----
     if(MF.FLAG.TURN_RI){
-      if(MF.FLAG.HIGH_MODE){
-        max_t_cnt = MAX_T_CNT_S_H;
-        t_cnt_l = min(t_cnt_l + 2, max_t_cnt);
-      }else{
-        max_t_cnt = MAX_T_CNT_S;
-        t_cnt_l = min(t_cnt_l + 3, max_t_cnt);
-      }
+      t_cnt_l = min(t_cnt_l + 3,MAX_T_CNT_S);
     }
 
     else if(MF.FLAG.TURN_RO){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_l = max(t_cnt_l - 2, MAX_T_CNT);
-      }else{
-        t_cnt_l = max(t_cnt_l - 3, MAX_T_CNT);
-      }
+      t_cnt_l = max(t_cnt_l - 3, MAX_T_CNT);
     }
     //----左旋回処理----
     else if(MF.FLAG.TURN_LI){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_l = max(t_cnt_l - 2, min_t_cnt);
-      }else{
-        t_cnt_l = max(t_cnt_l - 3, min_t_cnt);
-      }
+      t_cnt_l = max(t_cnt_l - 3, MIN_T_CNT);
     }
 
     else if(MF.FLAG.TURN_LO){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_l = min(t_cnt_l + 2, MAX_T_CNT_H);
-      }else{
-        t_cnt_l = min(t_cnt_l + 3, MAX_T_CNT);
-      }
+      t_cnt_l = min(t_cnt_l + 3, MAX_T_CNT);
     }
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
@@ -109,59 +100,43 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 
     pulse_r++;                        //右パルスのカウンタをインクリメント
 
-    //====加減速処理====
-    if(MF.FLAG.HIGH_MODE){
-      max_t_cnt = MAX_T_CNT_H;
-    }else{
-      max_t_cnt = MAX_T_CNT;
-    }
-
     //----減速処理----
     if(MF.FLAG.DECL){                 //減速フラグが立っている場合
-      t_cnt_r = max(t_cnt_r - 1, min_t_cnt);
+      if(spd_high==1 && MF.FLAG.KNOWN_1){
+        t_cnt_r = max(t_cnt_r - 1, MAX_T_CNT);
+      }else if(spd_high==1 && MF.FLAG.KNOWN_2){
+        t_cnt_r = max(t_cnt_r - 2, MAX_T_CNT);
+      }else if(spd_high==1 && MF.FLAG.KNOWN_3){
+        t_cnt_r = max(t_cnt_r - 3, MAX_T_CNT);
+      }else{
+        t_cnt_r = max(t_cnt_r - 1, MIN_T_CNT);
+      }
     }
     //----加速処理----
     else if(MF.FLAG.ACCL){            //加速フラグが立っている場合
-      if(spd_high==1){
-        if(MF.FLAG.HIGH_MODE){
-          max_t_cnt = MAX_T_CNT_UP_H;
-        }else{
-          max_t_cnt = MAX_T_CNT_UP;
-        }
+      if(spd_high==1 && MF.FLAG.KNOWN_1){
+        t_cnt_r = min(t_cnt_r + 1,MAX_T_CNT_UP_1 );
+      }else if(spd_high==1 && MF.FLAG.KNOWN_2){
+        t_cnt_r = min(t_cnt_r + 2,MAX_T_CNT_UP_2 );
+      }else if(spd_high==1 && MF.FLAG.KNOWN_3){
+        t_cnt_r = min(t_cnt_r + 3,MAX_T_CNT_UP_3 );
+      }else{
+      t_cnt_r = min(t_cnt_r + 1, MAX_T_CNT);
       }
-      t_cnt_r = min(t_cnt_r + 1, max_t_cnt);
     }
     //----右旋回処理----
     if(MF.FLAG.TURN_RI){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_r = max(t_cnt_r - 2, min_t_cnt);
-      }else{
-        t_cnt_r = max(t_cnt_r - 3, min_t_cnt);
-      }
+      t_cnt_r = max(t_cnt_r - 3, MIN_T_CNT);
     }
     else if(MF.FLAG.TURN_RO){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_r = min(t_cnt_r + 2, MAX_T_CNT_H);
-      }else{
-        t_cnt_r = min(t_cnt_r + 3, MAX_T_CNT);
-      }
+      t_cnt_r = min(t_cnt_r + 3, MAX_T_CNT);
     }
     //----左旋回処理----
     else if(MF.FLAG.TURN_LI){
-      if(MF.FLAG.HIGH_MODE){
-        max_t_cnt = MAX_T_CNT_S_H;
-        t_cnt_r = min(t_cnt_r + 2, max_t_cnt);
-      }else{
-        max_t_cnt = MAX_T_CNT_S;
-        t_cnt_r = min(t_cnt_r + 3, max_t_cnt);
-      }
+      t_cnt_r = min(t_cnt_r + 3,MAX_T_CNT_S );
     }
     else if(MF.FLAG.TURN_LO){
-      if(MF.FLAG.HIGH_MODE){
-        t_cnt_r = max(t_cnt_r - 2, MAX_T_CNT);
-      }else{
-        t_cnt_r = max(t_cnt_r - 3, MAX_T_CNT);
-      }
+      t_cnt_r = max(t_cnt_r - 3, MAX_T_CNT);
     }
     //----デフォルトインターバル----
     if(MF.FLAG.DEF){                  //デフォルトインターバルフラグが立っている場合
@@ -222,7 +197,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
           dif_l = (int32_t) ad_l - base_l;
           dif_r = (int32_t) ad_r - base_r;
 
-          if(MF.FLAG.SPD_HIGH){
+          if(spd_high==1){
             if(CTRL_BASE_L < dif_l){              //制御の判断
               dl_tmp += CTRL_CONT_S * dif_l;        //比例制御値を決定
               dr_tmp += -1 * CTRL_CONT_S * dif_l;   //比例制御値を決定

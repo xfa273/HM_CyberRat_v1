@@ -219,27 +219,26 @@ void searchB(void){
 void searchC(void){
 
   if(MF.FLAG.SCND){
-    load_map_from_eeprom();         //二次走行時はROMからマップ情報を取り出す
-  }
+      load_map_from_eeprom();         //二次走行時はROMからマップ情報を取り出す
+    }
 
-  //====スタート位置壁情報取得====
-  get_wall_info();                  //壁情報の初期化, 後壁はなくなる
-  wall_info &= ~0x88;               //前壁は存在するはずがないので削除する
-  write_map();                      //壁情報を地図に記入
+    //====スタート位置壁情報取得====
+    get_wall_info();                  //壁情報の初期化, 後壁はなくなる
+    wall_info &= ~0x88;               //前壁は存在するはずがないので削除する
+    write_map();                      //壁情報を地図に記入
 
-  //====前に壁が無い想定で問答無用で前進====
-  half_sectionA();
-  r_cnt++;
-  adv_pos();
-  write_map();
+    //====前に壁が無い想定で問答無用で前進====
+    half_sectionA();
+    adv_pos();
+    write_map();
 
-  //====歩数マップ・経路作成====
-  r_cnt = 0;                        //経路カウンタの初期化
-  make_smap();                      //歩数マップ作成
-  make_route();                     //最短経路探索（route配列に動作が格納される）
+    //====歩数マップ・経路作成====
+    r_cnt = 0;                        //経路カウンタの初期化
+    make_smap();                      //歩数マップ作成
+    make_route();                     //最短経路探索（route配列に動作が格納される）
 
-  //====探索走行====
-  do{
+    //====探索走行====
+    do{
     //----進行----
     switch(route[r_cnt++]){         //route配列によって進行を決定。経路カウンタを進める
       //----前進----
@@ -257,16 +256,12 @@ void searchC(void){
         }
 
         if(spd_high==1 && MF.FLAG.SPD_UP==1){
-          half_sectionA();
-          half_sectionA();
-          //one_sectionU();
+          one_sectionA();
         }else if(spd_high==1 && MF.FLAG.SPD_UP==0){
           one_sectionD();
-          //one_sectionU();
           MF.FLAG.SPD_UP = 0;
           spd_high = 0;
         }else{
-
           one_sectionU();
         }
 
@@ -280,7 +275,7 @@ void searchC(void){
       case 0x22:
         half_sectionD();            //半区間分減速しながら走行し停止
 
-        if(ad_fr>=350 && ad_fl>=350 && ad_r>=350){    //前壁と左壁が確実に有る場合
+        if(ad_fr>=550 && ad_fl>=550 && ad_r>=550){    //前壁と左壁が確実に有る場合
             rotate_L90();           //左回転
             drive_wait();           //機体が安定するまで待機，drive.h に定義あり
             set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
@@ -289,7 +284,7 @@ void searchC(void){
             drive_wait();           //機体が安定するまで待機，drive.h に定義あり
             set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
             drive_wait();           //機体が安定するまで待機
-        }else if(ad_fr>=350 && ad_fl>=350 && ad_l>=350){    //それ以外で前壁と右壁が確実に有る場合
+        }else if(ad_fr>=550 && ad_fl>=550 && ad_l>=550){    //それ以外で前壁と右壁が確実に有る場合
             rotate_R90();           //右回転
             drive_wait();           //機体が安定するまで待機，drive.h に定義あり
             set_position(0);        //尻当てをして機体の位置を中央へ，drive.c で定義されている
@@ -312,7 +307,10 @@ void searchC(void){
         break;
     }
     adv_pos();
-    conf_route();
+
+    if(MF.FLAG.SCND==0){
+      conf_route();
+    }
 
   }while((mouse.x != goal_x) || (mouse.y != goal_y));   //現在座標とgoal座標が等しくなるまで実行
 

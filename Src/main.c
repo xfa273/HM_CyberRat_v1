@@ -184,6 +184,7 @@ int main(void)
 
         searchC();      //探索走行帰り
 
+
         goal_x = GOAL_X;        //ゴール座標の設定
         goal_y = GOAL_Y;
 
@@ -207,11 +208,13 @@ int main(void)
 
         searchC();      //最短走行帰り
 
+
         goal_x = GOAL_X;        //ゴール座標の設定
         goal_y = GOAL_Y;
 
-        MF.FLAG.SCND = 1;       //二次走行フラグをセット
-        MF.FLAG.KNOWN = 1;
+        MF.FLAG.SCND = 1; 
+        MF.FLAG.KNOWN = 1;      
+        MF.FLAG.KNOWN_1 = 1;  //既知区間加速（最高3倍速）
 
         rotate_R90();       //ケツ当て
         drive_wait();
@@ -228,7 +231,64 @@ int main(void)
         goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
         MF.FLAG.SCND = 1;
-        MF.FLAG.KNOWN = 1;
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_1 = 1;
+
+        searchC();      //最短走行帰り
+
+
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
+
+        MF.FLAG.SCND = 1;       
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_2 = 1;  //既知区間加速（最高5倍速）
+
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
+
+        searchC();      //最短走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        MF.FLAG.SCND = 1;
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_2 = 1;  
+
+        searchC();      //最短走行帰り
+
+
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
+
+        MF.FLAG.SCND = 1; 
+        MF.FLAG.KNOWN = 1;         
+        MF.FLAG.KNOWN_3 = 1;  //既知区間加速（最高7倍速）
+
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
+
+        searchC();      //最短走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        MF.FLAG.SCND = 1;
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_2 = 1;  
 
         searchC();      //最短走行帰り
 
@@ -265,10 +325,12 @@ int main(void)
         break;
 
       case 3:
+      // スラロームで最短走行(最高3倍速)
         drive_enable_motor();
 
         MF.FLAG.SCND = 1;
-        MF.FLAG.KNOWN = 1;
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_1 = 1;
         goal_x = GOAL_X;        //ゴール座標の設定
         goal_y = GOAL_Y;
 
@@ -294,11 +356,12 @@ int main(void)
         break;
 
       case 4:
+      // スラロームで最短走行(最高5倍速)
         drive_enable_motor();
 
         MF.FLAG.SCND = 1;
-        MF.FLAG.HIGH_MODE = 1;
-
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_2 = 1;
         goal_x = GOAL_X;        //ゴール座標の設定
         goal_y = GOAL_Y;
 
@@ -313,27 +376,46 @@ int main(void)
 
         get_base();     //壁制御のための基準値取得
 
-        searchC();      //探索走行行き
+        searchC();      //最短走行行き
         HAL_Delay(500);
 
         goal_x = goal_y = 0;        //ゴール座標の入れ替え
 
-        searchC();      //探索走行帰り
+        searchC();      //最短走行帰り
 
         drive_disable_motor();
-        break;
+        break;  
 
       case 5:
-        load_map_from_eeprom();
-        r_cnt = 0;                        //経路カウンタの初期化
-        make_smap();                      //歩数マップ作成
-        make_route();
-        for(int r_cnt=0; r_cnt<=255; r_cnt++){
-          printf("%d\n", route[r_cnt]);
-        }
+      // スラロームで最短走行(最高7倍速)
+        drive_enable_motor();
 
+        MF.FLAG.SCND = 1;
+        MF.FLAG.KNOWN = 1;   
+        MF.FLAG.KNOWN_3 = 1;
+        goal_x = GOAL_X;        //ゴール座標の設定
+        goal_y = GOAL_Y;
 
+        rotate_R90();       //ケツ当て
+        drive_wait();
+        set_position(0);
+        drive_wait();
+        rotate_L90();
+        drive_wait();
+        set_position(0);
+        drive_wait();
 
+        get_base();     //壁制御のための基準値取得
+
+        searchC();      //最短走行行き
+        HAL_Delay(500);
+
+        goal_x = goal_y = 0;        //ゴール座標の入れ替え
+
+        searchC();      //最短走行帰り
+
+        drive_disable_motor();
+        break;    
       case 6:
         //----�?スト走�?----
         printf("Test Run.\n");
