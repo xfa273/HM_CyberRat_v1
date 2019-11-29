@@ -174,12 +174,15 @@ void rotate_180(void){
 void turn_R90(void){
 
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP);
+  MF.FLAG.TURN = 1;
+  t_cnt_l = t_cnt_r = MAX_T_CNT;
+  driveU(PULSE_AP*0.855);
   MF.FLAG.CTRL = 0;
   driveSR(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP*3.7);
+  driveU(PULSE_AP*3.575);
   get_wall_info();
+  MF.FLAG.TURN = 0;
 
 }
 
@@ -193,12 +196,15 @@ void turn_R90(void){
 void turn_L90(void){
 
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP);
+  MF.FLAG.TURN = 1;
+  t_cnt_l = t_cnt_r = MAX_T_CNT;
+  driveU(PULSE_AP*0.855);
   MF.FLAG.CTRL = 0;
   driveSL(PULSE_TUR_OUT);
   MF.FLAG.CTRL = 1;
-  driveU(PULSE_AP*3.7);
+  driveU(PULSE_AP*3.575);
   get_wall_info();
+  MF.FLAG.TURN = 0;
 }
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
@@ -223,7 +229,29 @@ void set_position(uint8_t sw){
   drive_wait();                       //機体が安定するまで待機
 }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//match_position
+// 壁との距離を基準値に合わせる
+// 引数1: センサ値の基準値
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void match_position(uint16_t sens_tgt){
 
+  MF.FLAG.CTRL = 1;                         //制御を有効にする
+  if(((ad_fr+ad_fl)-(sens_tgt))>3){         //壁に近すぎる場合
+    drive_set_dir(BACK);                    //後退するようモータの回転方向を設定
+    drive_wait();                           //機体が安定するまで待機
+    driveM(sens_tgt);                       //デフォルトインターバルで指定センサ値まで回転
+    drive_wait();                           //機体が安定するまで待機
+  }else if(((ad_fr+ad_fl)-(sens_tgt))<-3){  //壁から遠すぎる場合
+    drive_set_dir(FORWARD);                 //前進するようにモータの回転方向を設定
+    drive_wait();                           //機体が安定するまで待機
+    driveM(sens_tgt);                       //デフォルトインターバルで指定センサ値まで回転
+    drive_wait();                           //機体が安定するまで待機
+  }else{
+    drive_wait();                           //機体が安定するまで待機
+  }
+}
 
 /*==========================================================
     走行系 基幹関数
@@ -282,7 +310,7 @@ void driveD(uint16_t dist){
     if(c_pulse > 0){
       //----等速走行----
       while((pulse_l < c_pulse) || (pulse_r < c_pulse));  //左右のモータが等速分のパルス以上進むまで待機
-    }
+  }
 
     //----減速走行----
     MF.FLAG.DECL = 1;                   //減速フラグをセット
@@ -333,6 +361,29 @@ void driveC(uint16_t dist){
   while((pulse_l < dist) || (pulse_r < dist));      //左右のモータが定速分のパルス以上進むまで待機
 
   drive_stop();
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//driveM
+// センサ値が基準値になるまで前進or後進する
+// 引数1: センサ値の基準値
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void driveM(uint16_t sens_tgt){
+
+  //====回転開始====
+  MF.FLAG.DECL = 0;
+  MF.FLAG.DEF = 1;
+  MF.FLAG.ACCL = 0;                   //加速・減速フラグをクリア，デフォルトインターバルフラグをセット
+
+  if(((ad_fr+ad_fl)-(sens_tgt))>3 || ((ad_fr+ad_fl)-(sens_tgt))<-3){   //センサ値が基準値から7以上ずれている場合
+
+    drive_start();
+
+    while(-3<((ad_fr+ad_fl)-(sens_tgt)) || ((ad_fr+ad_fl)-(sens_tgt))<3);
+
+    drive_stop();
+  }
 }
 
 //+++++++++++++++++++++++++++++++++++++++++++++++
@@ -599,6 +650,7 @@ void test_run(void){
       case 2:
         //----右90度回転----
         printf("Rotate R90.\n");
+        MF.FLAG.CTRL = 0;
         for(i = 0; i < 16; i++){
           rotate_R90();
         }
@@ -606,6 +658,7 @@ void test_run(void){
       case 3:
         //----左90度回転----
         printf("Rotate L90.\n");
+        MF.FLAG.CTRL = 0;
         for(i = 0; i < 16; i++){
           rotate_L90();
         }
@@ -613,6 +666,7 @@ void test_run(void){
       case 4:
         //----180度回転----
         printf("Rotate 180.\n");
+        MF.FLAG.CTRL = 0;
         for(i = 0; i < 8; i++){
           rotate_180();
         }
@@ -620,6 +674,7 @@ void test_run(void){
       case 5:
         //----右90度旋回前進----
         printf("Turn R90.\n");
+        MF.FLAG.CTRL = 0;
         driveA(PULSE_SEC_HALF*3);
         for(i = 0; i < 40; i++){
           turn_R90();
@@ -629,6 +684,7 @@ void test_run(void){
       case 6:
         //----左90度旋回前進----
         printf("Turn L90.\n");
+        MF.FLAG.CTRL = 0;
         driveA(PULSE_SEC_HALF);
         for(i = 0; i < 40; i++){
           turn_L90();

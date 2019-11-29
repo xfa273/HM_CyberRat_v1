@@ -20,7 +20,7 @@ void sensor_init(void){
   //====センサ系の変数の初期化====
   tp = 0;
   ad_l = ad_r = ad_fr = ad_fl = 0;
-  base_l = base_r = 0;
+  base_l = base_r = base_f = 0;
 
 
   /*------------------------------------

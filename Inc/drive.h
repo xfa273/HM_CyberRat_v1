@@ -50,7 +50,9 @@
   volatile int16_t min_t_cnt, max_t_cnt;    //テーブルカウンタの最低値・最大値
   volatile uint16_t pulse_l, pulse_r;       //左右パルスカウンタ
   volatile int16_t dl, dr;                  //比例制御量
+  volatile uint8_t accl;
   volatile uint8_t spd_high;
+  volatile uint16_t sens_tgt;
 #else                       //main.c以外からこのファイルが呼ばれている場合
   /*グローバル変数の宣言*/
   extern const uint16_t table[];
@@ -58,7 +60,9 @@
   extern volatile int16_t min_t_cnt, max_t_cnt;
   extern volatile uint16_t pulse_l, pulse_r;
   extern volatile int16_t dl, dr;
+  volatile uint8_t accl;
   volatile uint8_t spd_high;
+  volatile uint16_t sens_tgt;
 #endif
 
 
@@ -84,6 +88,7 @@ void driveU(uint16_t);        //等速走行（前の速度を維持）
 void driveC(uint16_t);        //デフォルトインターバルで走行
 void driveSR(uint16_t);
 void driveSL(uint16_t);
+void driveM(uint16_t);
 
 //----上位関数----
 void half_sectionA(void);     //加速半区画
@@ -99,6 +104,7 @@ void rotate_180(void);        //180度回転
 void turn_R90(void);          //90度スラロームで右旋回
 void turn_L90(void);          //90度スラロームで左旋回
 void set_position(uint8_t);   //位置合わせ
+void match_position(uint16_t);
 void test_run(void);          //テスト走行
 
 

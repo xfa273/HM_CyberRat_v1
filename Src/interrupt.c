@@ -48,7 +48,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       }else if(spd_high==1 && MF.FLAG.KNOWN_2){
         t_cnt_l = max(t_cnt_l - 2, MAX_T_CNT);
       }else if(spd_high==1 && MF.FLAG.KNOWN_3){
-        t_cnt_l = max(t_cnt_l - 3, MAX_T_CNT);
+        t_cnt_l = max(t_cnt_l - 2, MAX_T_CNT);
       }else{
         t_cnt_l = max(t_cnt_l - 1, MIN_T_CNT);
       }
@@ -60,7 +60,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       }else if(spd_high==1 && MF.FLAG.KNOWN_2==1){
         t_cnt_l = min(t_cnt_l + 2,MAX_T_CNT_UP_2 );
       }else if(spd_high==1 && MF.FLAG.KNOWN_3==1){
-        t_cnt_l = min(t_cnt_l + 3,MAX_T_CNT_UP_3 );
+        t_cnt_l = min(t_cnt_l + 2,MAX_T_CNT_UP_3 );
       }else{
         t_cnt_l = min(t_cnt_l + 1, MAX_T_CNT);
       }
@@ -107,7 +107,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       }else if(spd_high==1 && MF.FLAG.KNOWN_2){
         t_cnt_r = max(t_cnt_r - 2, MAX_T_CNT);
       }else if(spd_high==1 && MF.FLAG.KNOWN_3){
-        t_cnt_r = max(t_cnt_r - 3, MAX_T_CNT);
+        t_cnt_r = max(t_cnt_r - 2, MAX_T_CNT);
       }else{
         t_cnt_r = max(t_cnt_r - 1, MIN_T_CNT);
       }
@@ -119,7 +119,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
       }else if(spd_high==1 && MF.FLAG.KNOWN_2){
         t_cnt_r = min(t_cnt_r + 2,MAX_T_CNT_UP_2 );
       }else if(spd_high==1 && MF.FLAG.KNOWN_3){
-        t_cnt_r = min(t_cnt_r + 3,MAX_T_CNT_UP_3 );
+        t_cnt_r = min(t_cnt_r + 2,MAX_T_CNT_UP_3 );
       }else{
       t_cnt_r = min(t_cnt_r + 1, MAX_T_CNT);
       }
@@ -198,31 +198,73 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
           dif_r = (int32_t) ad_r - base_r;
 
           if(spd_high==1 && MF.FLAG.KNOWN_1==1){
-            if(CTRL_BASE_L < dif_l){              //制御の判断
-              dl_tmp += CTRL_CONT_K_1 * dif_l;        //比例制御値を決定
-              dr_tmp += -1 * CTRL_CONT_K_1 * dif_l;   //比例制御値を決定
-            }
-            if(CTRL_BASE_R < dif_r){
-              dl_tmp += -1 * CTRL_CONT_K_1 * dif_r;   //比例制御値を決定
-              dr_tmp += CTRL_CONT_K_1 * dif_r;        //比例制御値を決定
+            if(accl==1){
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+              dl_tmp += CTRL_CONT_K_1*0.4 * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_K_1*0.4 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+              dl_tmp += -1 * CTRL_CONT_K_1*0.4 * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_K_1*0.4 * dif_r;        //比例制御値を決定
+              }
+            }else{
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+                dl_tmp += CTRL_CONT_K_1 * dif_l;        //比例制御値を決定
+                dr_tmp += -1 * CTRL_CONT_K_1 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+                dl_tmp += -1 * CTRL_CONT_K_1 * dif_r;   //比例制御値を決定
+                dr_tmp += CTRL_CONT_K_1 * dif_r;        //比例制御値を決定
+              }
             }
           }else if(spd_high==1 && MF.FLAG.KNOWN_2==1){
-            if(CTRL_BASE_L < dif_l){              //制御の判断
-              dl_tmp += CTRL_CONT_K_2 * dif_l;        //比例制御値を決定
-              dr_tmp += -1 * CTRL_CONT_K_2 * dif_l;   //比例制御値を決定
-            }
-            if(CTRL_BASE_R < dif_r){
-              dl_tmp += -1 * CTRL_CONT_K_2 * dif_r;   //比例制御値を決定
-              dr_tmp += CTRL_CONT_K_2 * dif_r;        //比例制御値を決定
+            if(accl==1){
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+                dl_tmp += CTRL_CONT_K_2*0.4 * dif_l;        //比例制御値を決定
+                dr_tmp += -1 * CTRL_CONT_K_2*0.4 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+                dl_tmp += -1 * CTRL_CONT_K_2*0.4 * dif_r;   //比例制御値を決定
+                dr_tmp += CTRL_CONT_K_2*0.4 * dif_r;        //比例制御値を決定
+              }
+            }else{
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+                dl_tmp += CTRL_CONT_K_2 * dif_l;        //比例制御値を決定
+                dr_tmp += -1 * CTRL_CONT_K_2 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+                dl_tmp += -1 * CTRL_CONT_K_2 * dif_r;   //比例制御値を決定
+                dr_tmp += CTRL_CONT_K_2 * dif_r;        //比例制御値を決定
+              }
             }
           }else if(spd_high==1 && MF.FLAG.KNOWN_3==1){
+            if(accl==1){
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+                dl_tmp += CTRL_CONT_K_3*0.2 * dif_l;        //比例制御値を決定
+                dr_tmp += -1 * CTRL_CONT_K_3*0.2 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+                dl_tmp += -1 * CTRL_CONT_K_3*0.2 * dif_r;   //比例制御値を決定
+                dr_tmp += CTRL_CONT_K_3*0.2 * dif_r;        //比例制御値を決定
+              }
+            }else{
+              if(CTRL_BASE_L < dif_l){              //制御の判断
+                dl_tmp += CTRL_CONT_K_3 * dif_l;        //比例制御値を決定
+                dr_tmp += -1 * CTRL_CONT_K_3 * dif_l;   //比例制御値を決定
+              }
+              if(CTRL_BASE_R < dif_r){
+                dl_tmp += -1 * CTRL_CONT_K_3 * dif_r;   //比例制御値を決定
+                dr_tmp += CTRL_CONT_K_3 * dif_r;        //比例制御値を決定
+              }
+            }
+          }else if(MF.FLAG.TURN==1){
             if(CTRL_BASE_L < dif_l){              //制御の判断
-              dl_tmp += CTRL_CONT_K_3 * dif_l;        //比例制御値を決定
-              dr_tmp += -1 * CTRL_CONT_K_3 * dif_l;   //比例制御値を決定
+              dl_tmp += CTRL_CONT_S * dif_l;        //比例制御値を決定
+              dr_tmp += -1 * CTRL_CONT_S * dif_l;   //比例制御値を決定
             }
             if(CTRL_BASE_R < dif_r){
-              dl_tmp += -1 * CTRL_CONT_K_3 * dif_r;   //比例制御値を決定
-              dr_tmp += CTRL_CONT_K_3 * dif_r;        //比例制御値を決定
+              dl_tmp += -1 * CTRL_CONT_S * dif_r;   //比例制御値を決定
+              dr_tmp += CTRL_CONT_S * dif_r;        //比例制御値を決定
             }
           }else{
             if(CTRL_BASE_L < dif_l){              //制御の判断
