@@ -39,11 +39,11 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING
  17 .debug_line   00011720  00000000  00000000  0006291d  2**0
                   CONTENTS, READONLY, DEBUGGING
- 18 .debug_str    000907d7  00000000  00000000  0007403d  2**0
+ 18 .debug_str    000907da  00000000  00000000  0007403d  2**0
                   CONTENTS, READONLY, DEBUGGING
- 19 .comment      0000007b  00000000  00000000  00104814  2**0
+ 19 .comment      0000007b  00000000  00000000  00104817  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00004e10  00000000  00000000  00104890  2**2
+ 20 .debug_frame  00004e10  00000000  00000000  00104894  2**2
                   CONTENTS, READONLY, DEBUGGING
 
 Disassembly of section .text:
@@ -14906,7 +14906,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_L < dif_l){              //制御の判断
  8006280:	4b84      	ldr	r3, [pc, #528]	; (8006494 <HAL_TIM_PeriodElapsedCallback+0xa24>)
  8006282:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006286:	2b03      	cmp	r3, #3
+ 8006286:	2b05      	cmp	r3, #5
  8006288:	dd3f      	ble.n	800630a <HAL_TIM_PeriodElapsedCallback+0x89a>
               dl_tmp += CTRL_CONT_K_1*0.4 * dif_l;        //比例制御値を決定
  800628a:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -14961,7 +14961,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  800630a:	4b65      	ldr	r3, [pc, #404]	; (80064a0 <HAL_TIM_PeriodElapsedCallback+0xa30>)
  800630c:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006310:	2b03      	cmp	r3, #3
+ 8006310:	2b05      	cmp	r3, #5
  8006312:	f340 83e5 	ble.w	8006ae0 <HAL_TIM_PeriodElapsedCallback+0x1070>
               dl_tmp += -1 * CTRL_CONT_K_1*0.4 * dif_r;   //比例制御値を決定
  8006316:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15018,7 +15018,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_L < dif_l){              //制御の判断
  8006398:	4b3e      	ldr	r3, [pc, #248]	; (8006494 <HAL_TIM_PeriodElapsedCallback+0xa24>)
  800639a:	f9b3 3000 	ldrsh.w	r3, [r3]
- 800639e:	2b03      	cmp	r3, #3
+ 800639e:	2b05      	cmp	r3, #5
  80063a0:	dd2f      	ble.n	8006402 <HAL_TIM_PeriodElapsedCallback+0x992>
                 dl_tmp += CTRL_CONT_K_1 * dif_l;        //比例制御値を決定
  80063a2:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15051,7 +15051,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  8006402:	4b27      	ldr	r3, [pc, #156]	; (80064a0 <HAL_TIM_PeriodElapsedCallback+0xa30>)
  8006404:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006408:	2b03      	cmp	r3, #3
+ 8006408:	2b05      	cmp	r3, #5
  800640a:	f340 8369 	ble.w	8006ae0 <HAL_TIM_PeriodElapsedCallback+0x1070>
                 dl_tmp += -1 * CTRL_CONT_K_1 * dif_r;   //比例制御値を決定
  800640e:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15083,10 +15083,10 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
  800646c:	81bb      	strh	r3, [r7, #12]
             if(accl==1){
  800646e:	e337      	b.n	8006ae0 <HAL_TIM_PeriodElapsedCallback+0x1070>
- 8006470:	cccccccd 	.word	0xcccccccd
- 8006474:	3fb0624d 	.word	0x3fb0624d
- 8006478:	cccccccd 	.word	0xcccccccd
- 800647c:	bfb0624d 	.word	0xbfb0624d
+ 8006470:	00000000 	.word	0x00000000
+ 8006474:	3fadb22d 	.word	0x3fadb22d
+ 8006478:	00000000 	.word	0x00000000
+ 800647c:	bfadb22d 	.word	0xbfadb22d
  8006480:	2000037c 	.word	0x2000037c
  8006484:	20000484 	.word	0x20000484
  8006488:	20000590 	.word	0x20000590
@@ -15098,8 +15098,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
  80064a0:	20000336 	.word	0x20000336
  80064a4:	200000c1 	.word	0x200000c1
  80064a8:	200000c0 	.word	0x200000c0
- 80064ac:	3e23d70a 	.word	0x3e23d70a
- 80064b0:	be23d70a 	.word	0xbe23d70a
+ 80064ac:	3e147ae1 	.word	0x3e147ae1
+ 80064b0:	be147ae1 	.word	0xbe147ae1
           }else if(spd_high==1 && MF.FLAG.KNOWN_2==1){
  80064b4:	4bde      	ldr	r3, [pc, #888]	; (8006830 <HAL_TIM_PeriodElapsedCallback+0xdc0>)
  80064b6:	781b      	ldrb	r3, [r3, #0]
@@ -15121,7 +15121,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_L < dif_l){              //制御の判断
  80064dc:	4bd7      	ldr	r3, [pc, #860]	; (800683c <HAL_TIM_PeriodElapsedCallback+0xdcc>)
  80064de:	f9b3 3000 	ldrsh.w	r3, [r3]
- 80064e2:	2b03      	cmp	r3, #3
+ 80064e2:	2b05      	cmp	r3, #5
  80064e4:	dd3f      	ble.n	8006566 <HAL_TIM_PeriodElapsedCallback+0xaf6>
                 dl_tmp += CTRL_CONT_K_2*0.4 * dif_l;        //比例制御値を決定
  80064e6:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15176,7 +15176,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  8006566:	4bb6      	ldr	r3, [pc, #728]	; (8006840 <HAL_TIM_PeriodElapsedCallback+0xdd0>)
  8006568:	f9b3 3000 	ldrsh.w	r3, [r3]
- 800656c:	2b03      	cmp	r3, #3
+ 800656c:	2b05      	cmp	r3, #5
  800656e:	f340 82b9 	ble.w	8006ae4 <HAL_TIM_PeriodElapsedCallback+0x1074>
                 dl_tmp += -1 * CTRL_CONT_K_2*0.4 * dif_r;   //比例制御値を決定
  8006572:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15233,7 +15233,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_L < dif_l){              //制御の判断
  80065f4:	4b91      	ldr	r3, [pc, #580]	; (800683c <HAL_TIM_PeriodElapsedCallback+0xdcc>)
  80065f6:	f9b3 3000 	ldrsh.w	r3, [r3]
- 80065fa:	2b03      	cmp	r3, #3
+ 80065fa:	2b05      	cmp	r3, #5
  80065fc:	dd2f      	ble.n	800665e <HAL_TIM_PeriodElapsedCallback+0xbee>
                 dl_tmp += CTRL_CONT_K_2 * dif_l;        //比例制御値を決定
  80065fe:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15266,7 +15266,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  800665e:	4b78      	ldr	r3, [pc, #480]	; (8006840 <HAL_TIM_PeriodElapsedCallback+0xdd0>)
  8006660:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006664:	2b03      	cmp	r3, #3
+ 8006664:	2b05      	cmp	r3, #5
  8006666:	f340 823d 	ble.w	8006ae4 <HAL_TIM_PeriodElapsedCallback+0x1074>
                 dl_tmp += -1 * CTRL_CONT_K_2 * dif_r;   //比例制御値を決定
  800666a:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15319,7 +15319,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_L < dif_l){              //制御の判断
  80066f4:	4b51      	ldr	r3, [pc, #324]	; (800683c <HAL_TIM_PeriodElapsedCallback+0xdcc>)
  80066f6:	f9b3 3000 	ldrsh.w	r3, [r3]
- 80066fa:	2b03      	cmp	r3, #3
+ 80066fa:	2b05      	cmp	r3, #5
  80066fc:	dd3f      	ble.n	800677e <HAL_TIM_PeriodElapsedCallback+0xd0e>
                 dl_tmp += CTRL_CONT_K_3*0.2 * dif_l;        //比例制御値を決定
  80066fe:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15374,7 +15374,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  800677e:	4b30      	ldr	r3, [pc, #192]	; (8006840 <HAL_TIM_PeriodElapsedCallback+0xdd0>)
  8006780:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006784:	2b03      	cmp	r3, #3
+ 8006784:	2b05      	cmp	r3, #5
  8006786:	f340 81af 	ble.w	8006ae8 <HAL_TIM_PeriodElapsedCallback+0x1078>
                 dl_tmp += -1 * CTRL_CONT_K_3*0.2 * dif_r;   //比例制御値を決定
  800678a:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15429,25 +15429,25 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
             if(accl==1){
  800680a:	e16d      	b.n	8006ae8 <HAL_TIM_PeriodElapsedCallback+0x1078>
  800680c:	f3af 8000 	nop.w
- 8006810:	b3333334 	.word	0xb3333334
- 8006814:	3fa89374 	.word	0x3fa89374
- 8006818:	b3333334 	.word	0xb3333334
- 800681c:	bfa89374 	.word	0xbfa89374
- 8006820:	33333334 	.word	0x33333334
- 8006824:	3f8cac08 	.word	0x3f8cac08
- 8006828:	33333334 	.word	0x33333334
- 800682c:	bf8cac08 	.word	0xbf8cac08
+ 8006810:	66666667 	.word	0x66666667
+ 8006814:	3fa54c98 	.word	0x3fa54c98
+ 8006818:	66666667 	.word	0x66666667
+ 800681c:	bfa54c98 	.word	0xbfa54c98
+ 8006820:	cccccccd 	.word	0xcccccccd
+ 8006824:	3f80624d 	.word	0x3f80624d
+ 8006828:	cccccccd 	.word	0xcccccccd
+ 800682c:	bf80624d 	.word	0xbf80624d
  8006830:	200000c1 	.word	0x200000c1
  8006834:	20000590 	.word	0x20000590
  8006838:	200000c0 	.word	0x200000c0
  800683c:	200002be 	.word	0x200002be
  8006840:	20000336 	.word	0x20000336
- 8006844:	3df5c28f 	.word	0x3df5c28f
- 8006848:	bdf5c28f 	.word	0xbdf5c28f
+ 8006844:	3dd4fdf4 	.word	0x3dd4fdf4
+ 8006848:	bdd4fdf4 	.word	0xbdd4fdf4
               if(CTRL_BASE_L < dif_l){              //制御の判断
  800684c:	4bb8      	ldr	r3, [pc, #736]	; (8006b30 <HAL_TIM_PeriodElapsedCallback+0x10c0>)
  800684e:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006852:	2b03      	cmp	r3, #3
+ 8006852:	2b05      	cmp	r3, #5
  8006854:	dd2f      	ble.n	80068b6 <HAL_TIM_PeriodElapsedCallback+0xe46>
                 dl_tmp += CTRL_CONT_K_3 * dif_l;        //比例制御値を決定
  8006856:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15480,7 +15480,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
               if(CTRL_BASE_R < dif_r){
  80068b6:	4ba1      	ldr	r3, [pc, #644]	; (8006b3c <HAL_TIM_PeriodElapsedCallback+0x10cc>)
  80068b8:	f9b3 3000 	ldrsh.w	r3, [r3]
- 80068bc:	2b03      	cmp	r3, #3
+ 80068bc:	2b05      	cmp	r3, #5
  80068be:	f340 8113 	ble.w	8006ae8 <HAL_TIM_PeriodElapsedCallback+0x1078>
                 dl_tmp += -1 * CTRL_CONT_K_3 * dif_r;   //比例制御値を決定
  80068c2:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15522,7 +15522,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
             if(CTRL_BASE_L < dif_l){              //制御の判断
  8006932:	4b7f      	ldr	r3, [pc, #508]	; (8006b30 <HAL_TIM_PeriodElapsedCallback+0x10c0>)
  8006934:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006938:	2b03      	cmp	r3, #3
+ 8006938:	2b05      	cmp	r3, #5
  800693a:	dd2f      	ble.n	800699c <HAL_TIM_PeriodElapsedCallback+0xf2c>
               dl_tmp += CTRL_CONT_S * dif_l;        //比例制御値を決定
  800693c:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15555,7 +15555,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
             if(CTRL_BASE_R < dif_r){
  800699c:	4b67      	ldr	r3, [pc, #412]	; (8006b3c <HAL_TIM_PeriodElapsedCallback+0x10cc>)
  800699e:	f9b3 3000 	ldrsh.w	r3, [r3]
- 80069a2:	2b03      	cmp	r3, #3
+ 80069a2:	2b05      	cmp	r3, #5
  80069a4:	f340 80a1 	ble.w	8006aea <HAL_TIM_PeriodElapsedCallback+0x107a>
               dl_tmp += -1 * CTRL_CONT_S * dif_r;   //比例制御値を決定
  80069a8:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15589,7 +15589,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
             if(CTRL_BASE_L < dif_l){              //制御の判断
  8006a0a:	4b49      	ldr	r3, [pc, #292]	; (8006b30 <HAL_TIM_PeriodElapsedCallback+0x10c0>)
  8006a0c:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006a10:	2b03      	cmp	r3, #3
+ 8006a10:	2b05      	cmp	r3, #5
  8006a12:	dd2f      	ble.n	8006a74 <HAL_TIM_PeriodElapsedCallback+0x1004>
               dl_tmp += CTRL_CONT * dif_l;        //比例制御値を決定
  8006a14:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15622,7 +15622,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
             if(CTRL_BASE_R < dif_r){
  8006a74:	4b31      	ldr	r3, [pc, #196]	; (8006b3c <HAL_TIM_PeriodElapsedCallback+0x10cc>)
  8006a76:	f9b3 3000 	ldrsh.w	r3, [r3]
- 8006a7a:	2b03      	cmp	r3, #3
+ 8006a7a:	2b05      	cmp	r3, #5
  8006a7c:	dd35      	ble.n	8006aea <HAL_TIM_PeriodElapsedCallback+0x107a>
               dl_tmp += -1 * CTRL_CONT * dif_r;   //比例制御値を決定
  8006a7e:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
@@ -15703,14 +15703,14 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
  8006b2c:	bdb0      	pop	{r4, r5, r7, pc}
  8006b2e:	bf00      	nop
  8006b30:	200002be 	.word	0x200002be
- 8006b34:	3d8f5c29 	.word	0x3d8f5c29
- 8006b38:	bd8f5c29 	.word	0xbd8f5c29
+ 8006b34:	3d23d70a 	.word	0x3d23d70a
+ 8006b38:	bd23d70a 	.word	0xbd23d70a
  8006b3c:	20000336 	.word	0x20000336
  8006b40:	20000590 	.word	0x20000590
- 8006b44:	3e19999a 	.word	0x3e19999a
- 8006b48:	be19999a 	.word	0xbe19999a
- 8006b4c:	3e99999a 	.word	0x3e99999a
- 8006b50:	be99999a 	.word	0xbe99999a
+ 8006b44:	3e23d70a 	.word	0x3e23d70a
+ 8006b48:	be23d70a 	.word	0xbe23d70a
+ 8006b4c:	3e8f5c29 	.word	0x3e8f5c29
+ 8006b50:	be8f5c29 	.word	0xbe8f5c29
  8006b54:	2000037a 	.word	0x2000037a
  8006b58:	20000594 	.word	0x20000594
  8006b5c:	200005d8 	.word	0x200005d8
@@ -15871,11 +15871,11 @@ int main(void)
  8006c34:	8013      	strh	r3, [r2, #0]
         goal_x = GOAL_X;        //ゴール座標の設定
  8006c36:	4bae      	ldr	r3, [pc, #696]	; (8006ef0 <main+0x358>)
- 8006c38:	2209      	movs	r2, #9
+ 8006c38:	2208      	movs	r2, #8
  8006c3a:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006c3c:	4bad      	ldr	r3, [pc, #692]	; (8006ef4 <main+0x35c>)
- 8006c3e:	2207      	movs	r2, #7
+ 8006c3e:	2208      	movs	r2, #8
  8006c40:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -15925,11 +15925,11 @@ int main(void)
 
         goal_x = GOAL_X;        //ゴール座標の設定
  8006c90:	4b97      	ldr	r3, [pc, #604]	; (8006ef0 <main+0x358>)
- 8006c92:	2209      	movs	r2, #9
+ 8006c92:	2208      	movs	r2, #8
  8006c94:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006c96:	4b97      	ldr	r3, [pc, #604]	; (8006ef4 <main+0x35c>)
- 8006c98:	2207      	movs	r2, #7
+ 8006c98:	2208      	movs	r2, #8
  8006c9a:	701a      	strb	r2, [r3, #0]
 
         MF.FLAG.SCND = 1;       //二次走行フラグをセット
@@ -15998,11 +15998,11 @@ int main(void)
 
         goal_x = GOAL_X;        //ゴール座標の設定
  8006d0e:	4b78      	ldr	r3, [pc, #480]	; (8006ef0 <main+0x358>)
- 8006d10:	2209      	movs	r2, #9
+ 8006d10:	2208      	movs	r2, #8
  8006d12:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006d14:	4b77      	ldr	r3, [pc, #476]	; (8006ef4 <main+0x35c>)
- 8006d16:	2207      	movs	r2, #7
+ 8006d16:	2208      	movs	r2, #8
  8006d18:	701a      	strb	r2, [r3, #0]
 
         MF.FLAG.SCND = 1; 
@@ -16087,11 +16087,11 @@ int main(void)
 
         goal_x = GOAL_X;        //ゴール座標の設定
  8006daa:	4b51      	ldr	r3, [pc, #324]	; (8006ef0 <main+0x358>)
- 8006dac:	2209      	movs	r2, #9
+ 8006dac:	2208      	movs	r2, #8
  8006dae:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006db0:	4b50      	ldr	r3, [pc, #320]	; (8006ef4 <main+0x35c>)
- 8006db2:	2207      	movs	r2, #7
+ 8006db2:	2208      	movs	r2, #8
  8006db4:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -16138,11 +16138,11 @@ int main(void)
 
         goal_x = GOAL_X;        //ゴール座標の設定
  8006e00:	4b3b      	ldr	r3, [pc, #236]	; (8006ef0 <main+0x358>)
- 8006e02:	2209      	movs	r2, #9
+ 8006e02:	2208      	movs	r2, #8
  8006e04:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006e06:	4b3b      	ldr	r3, [pc, #236]	; (8006ef4 <main+0x35c>)
- 8006e08:	2207      	movs	r2, #7
+ 8006e08:	2208      	movs	r2, #8
  8006e0a:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -16192,22 +16192,22 @@ int main(void)
  8006e5a:	e181      	b.n	8007160 <main+0x5c8>
 
       case 2:
-      // スラロームで前壁補正を使って探索走行
+      // スラロームで探索走行
         drive_enable_motor();
  8006e5c:	f7fe fc10 	bl	8005680 <drive_enable_motor>
 
-        MF.FLAG.SCND = 0;
+        MF.FLAG.SCND = 1;
  8006e60:	4a22      	ldr	r2, [pc, #136]	; (8006eec <main+0x354>)
  8006e62:	8813      	ldrh	r3, [r2, #0]
- 8006e64:	f36f 0300 	bfc	r3, #0, #1
+ 8006e64:	f043 0301 	orr.w	r3, r3, #1
  8006e68:	8013      	strh	r3, [r2, #0]
         goal_x = GOAL_X;        //ゴール座標の設定
  8006e6a:	4b21      	ldr	r3, [pc, #132]	; (8006ef0 <main+0x358>)
- 8006e6c:	2209      	movs	r2, #9
+ 8006e6c:	2208      	movs	r2, #8
  8006e6e:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006e70:	4b20      	ldr	r3, [pc, #128]	; (8006ef4 <main+0x35c>)
- 8006e72:	2207      	movs	r2, #7
+ 8006e72:	2208      	movs	r2, #8
  8006e74:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -16302,11 +16302,11 @@ int main(void)
  8006f24:	8013      	strh	r3, [r2, #0]
         goal_x = GOAL_X;        //ゴール座標の設定
  8006f26:	4b90      	ldr	r3, [pc, #576]	; (8007168 <main+0x5d0>)
- 8006f28:	2209      	movs	r2, #9
+ 8006f28:	2208      	movs	r2, #8
  8006f2a:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006f2c:	4b8f      	ldr	r3, [pc, #572]	; (800716c <main+0x5d4>)
- 8006f2e:	2207      	movs	r2, #7
+ 8006f2e:	2208      	movs	r2, #8
  8006f30:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -16385,11 +16385,11 @@ int main(void)
  8006fb0:	8013      	strh	r3, [r2, #0]
         goal_x = GOAL_X;        //ゴール座標の設定
  8006fb2:	4b6d      	ldr	r3, [pc, #436]	; (8007168 <main+0x5d0>)
- 8006fb4:	2209      	movs	r2, #9
+ 8006fb4:	2208      	movs	r2, #8
  8006fb6:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8006fb8:	4b6c      	ldr	r3, [pc, #432]	; (800716c <main+0x5d4>)
- 8006fba:	2207      	movs	r2, #7
+ 8006fba:	2208      	movs	r2, #8
  8006fbc:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -16468,11 +16468,11 @@ int main(void)
  800703c:	8013      	strh	r3, [r2, #0]
         goal_x = GOAL_X;        //ゴール座標の設定
  800703e:	4b4a      	ldr	r3, [pc, #296]	; (8007168 <main+0x5d0>)
- 8007040:	2209      	movs	r2, #9
+ 8007040:	2208      	movs	r2, #8
  8007042:	701a      	strb	r2, [r3, #0]
         goal_y = GOAL_Y;
  8007044:	4b49      	ldr	r3, [pc, #292]	; (800716c <main+0x5d4>)
- 8007046:	2207      	movs	r2, #7
+ 8007046:	2208      	movs	r2, #8
  8007048:	701a      	strb	r2, [r3, #0]
 
         rotate_R90();       //ケツ当て
@@ -17736,11 +17736,11 @@ void search_init(void){
   //====探索系の変数の初期化====
   goal_x = GOAL_X;      //GOAL_Xはglobal.hにマクロ定義あり
  800778e:	4b0a      	ldr	r3, [pc, #40]	; (80077b8 <search_init+0x34>)
- 8007790:	2209      	movs	r2, #9
+ 8007790:	2208      	movs	r2, #8
  8007792:	701a      	strb	r2, [r3, #0]
   goal_y = GOAL_Y;      //GOAL_Yはglobal.hにマクロ定義あり
  8007794:	4b09      	ldr	r3, [pc, #36]	; (80077bc <search_init+0x38>)
- 8007796:	2207      	movs	r2, #7
+ 8007796:	2208      	movs	r2, #8
  8007798:	701a      	strb	r2, [r3, #0]
   map_Init();           //マップの初期化
  800779a:	f000 f9c7 	bl	8007b2c <map_Init>

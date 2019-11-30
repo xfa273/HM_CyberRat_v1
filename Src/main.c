@@ -284,10 +284,10 @@ int main(void)
         break;
 
       case 2:
-      // スラロームで前壁補正を使って探索走行
+      // スラロームで探索走行
         drive_enable_motor();
 
-        MF.FLAG.SCND = 0;
+        MF.FLAG.SCND = 1;
         goal_x = GOAL_X;        //ゴール座標の設定
         goal_y = GOAL_Y;
 

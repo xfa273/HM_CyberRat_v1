@@ -56,14 +56,14 @@
 #define WALL_BASE_L   300   //左壁センサ
 
 //----制御閾値（しきい値）----
-#define CTRL_BASE_L   3   //左制御閾値
-#define CTRL_BASE_R   3   //右制御閾値
+#define CTRL_BASE_L   5   //左制御閾値
+#define CTRL_BASE_R   5   //右制御閾値
 #define CTRL_MAX      500000   //制御量上限値
-#define CTRL_CONT     0.3F  //比例制御係数
-#define CTRL_CONT_S     0.15F  //スラロームのオフセット区間用比例制御係数
-#define CTRL_CONT_K_1   0.16F   //既知区間加速(1)の比例制御係数
-#define CTRL_CONT_K_2   0.12F    //既知区間加速(2)の比例制御係数
-#define CTRL_CONT_K_3   0.07F   //既知区間加速(3)の比例制御係数
+#define CTRL_CONT     0.28F  //比例制御係数
+#define CTRL_CONT_S     0.16F  //スラロームのオフセット区間用比例制御係数
+#define CTRL_CONT_K_1   0.145F   //既知区間加速(1)の比例制御係数
+#define CTRL_CONT_K_2   0.104F    //既知区間加速(2)の比例制御係数
+#define CTRL_CONT_K_3   0.04F   //既知区間加速(3)の比例制御係数
 
 //----赤外線（赤色）LED発光待機時間（単位はマイクロ秒）
 #define IR_WAIT_US  15
@@ -74,8 +74,8 @@
     探索系
 ------------------------------------------------------------*/
 //----ゴール座標----
-#define GOAL_X 9  //7
-#define GOAL_Y 7  //7
+#define GOAL_X 8  //7
+#define GOAL_Y 8  //7
 
 
 #endif /* INC_PARAMS_H_ */
