@@ -1,0 +1,15 @@
+main.c:93:5:main	10
+main.c:237:6:SystemClock_Config	3
+main.c:281:13:MX_ADC1_Init	7
+main.c:368:13:MX_ADC2_Init	3
+main.c:418:13:MX_SPI1_Init	2
+main.c:453:13:MX_SPI3_Init	2
+main.c:488:13:MX_TIM1_Init	7
+main.c:556:13:MX_TIM2_Init	7
+main.c:614:13:MX_TIM3_Init	7
+main.c:672:13:MX_TIM4_Init	5
+main.c:729:13:MX_TIM5_Init	4
+main.c:770:13:MX_TIM8_Init	3
+main.c:817:13:MX_USART1_UART_Init	2
+main.c:847:13:MX_GPIO_Init	1
+main.c:932:6:Error_Handler	1

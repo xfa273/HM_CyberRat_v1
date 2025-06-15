@@ -1,0 +1,8 @@
+auxiliary.c:17:6:led_write	2
+auxiliary.c:45:6:led_flash	2
+auxiliary.c:62:6:led_flash_interrupt	2
+auxiliary.c:79:6:buzzer_beep	2
+auxiliary.c:96:6:buzzer_interrupt	2
+auxiliary.c:112:6:buzzer_enter	1
+auxiliary.c:133:5:select_mode	5
+auxiliary.c:180:6:__io_putchar	1

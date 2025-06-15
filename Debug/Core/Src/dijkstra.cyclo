@@ -1,0 +1,9 @@
+dijkstra.c:26:6:initializeMaze	3
+dijkstra.c:34:6:initializePath	2
+dijkstra.c:40:6:convertPathCellToRun	15
+dijkstra.c:102:6:setMazeWalls	3
+dijkstra.c:111:6:correctWallInconsistencies	7
+dijkstra.c:135:6:printMaze	11
+dijkstra.c:197:5:getDistance	17
+dijkstra.c:221:6:dijkstra	45
+dijkstra.c:372:6:reverseArrayYAxis	3

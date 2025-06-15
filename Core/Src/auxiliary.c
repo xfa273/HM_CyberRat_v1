@@ -1,0 +1,180 @@
+/*
+ * auxiliary.c
+ *
+ *  Created on: Feb 27, 2022
+ *      Author: yuho-
+ */
+
+#include "global.h"
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// led_write
+// LEDを点灯させる
+// 引数1：led1 …… led1のON/OFF　0なら消灯
+// 引数2：led2 …… led2のON/OFF　0なら消灯
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+void led_write(bool led_l, bool led_r, bool led_f) {
+
+    if (led_f) {
+        HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_SET);
+    } else {
+        HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+    }
+
+    if (led_l) {
+        // HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin, GPIO_PIN_SET);
+    } else {
+        // HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin, GPIO_PIN_RESET);
+    }
+
+    if (led_r) {
+        // HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_SET);
+    } else {
+        // HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_RESET);
+    }
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// led_flash
+// LEDを点滅させる
+// 引数1：times …… 点滅回数
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+
+void led_flash(uint8_t times) {
+    for (int i = 0; i < times; i++) {
+        HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_SET);
+
+        HAL_Delay(70);
+
+        HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_RESET);
+
+        HAL_Delay(70);
+    }
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// led_flash_interrupt
+// LEDを点滅させる
+//+++++++++++++++++++++++++++++++++++++++++++++++
+
+void led_flash_interrupt(bool led_sw) {
+    if (led_sw) {
+        MF.FLAG.LED_FLASH = 1;
+        led_flash_count = 0;
+    } else {
+        MF.FLAG.LED_FLASH = 0;
+        led_flash_count = 0;
+    }
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// buzzer_beep
+// ブザーを鳴らす
+// 引数1：tone
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+
+void buzzer_beep(uint16_t tone) {
+    if (!MF.FLAG.SUCTION) {
+        HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+        __HAL_TIM_SET_AUTORELOAD(&htim3, tone);
+        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, tone * 0.6);
+        HAL_Delay(200);
+        HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+    }
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// buzzer_interrupt
+// ブザーを割込中で鳴らす
+// 引数1：tone
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+
+void buzzer_interrupt(uint16_t tone) {
+    if (!MF.FLAG.SUCTION) {
+        HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+        __HAL_TIM_SET_AUTORELOAD(&htim3, tone);
+        __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, tone * 0.6);
+        buzzer_count = 100;
+    }
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// buzzer_enter
+// ブザーを短く2回鳴らす
+// 引数1：tone
+// 戻り値：なし
+//+++++++++++++++++++++++++++++++++++++++++++++++
+
+void buzzer_enter(uint16_t tone) {
+    HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+    __HAL_TIM_SET_AUTORELOAD(&htim3, tone);
+    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, tone * 0.7);
+    HAL_Delay(100);
+    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 0);
+    HAL_Delay(50);
+    __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, tone * 0.7);
+    HAL_Delay(100);
+    HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+}
+
+/*------------------------------------------------------------
+    モード選択
+------------------------------------------------------------*/
+//+++++++++++++++++++++++++++++++++++++++++++++++
+// select_mode
+// モード選択を行う
+// 引数1：モード番号の初期値
+// 戻り値：選択されたモード番号
+//+++++++++++++++++++++++++++++++++++++++++++++++
+int select_mode(int mode) {
+    while (1) {
+        if (HAL_GPIO_ReadPin(PUSH_IN_1_GPIO_Port, PUSH_IN_1_Pin) == 0) {
+            mode++;
+
+            if (mode > 7) {
+                mode = 0;
+            }
+
+            printf("Mode : %d\n", mode);
+
+            buzzer_beep((9 - mode) * 0.5 * 900);
+        }
+
+        if (ad_fr > 1500 && ad_fl < 1500) {
+            buzzer_enter(900);
+            return mode;
+        }
+    }
+
+    printf("Mode : %d\n", mode);
+}
+
+/*------------------------------------------------------------
+    printf 用
+------------------------------------------------------------*/
+//+++++++++++++++++++++++++++++++++++++++++++++++
+//__io_putchar
+// printf を使うために必要
+//+++++++++++++++++++++++++++++++++++++++++++++++
+/*
+int __io_putchar(int c) {
+  if (c == '\n') {
+    int _c = '\r';
+    HAL_UART_Transmit(&huart1, &_c, 1, 1);
+  }
+  HAL_UART_Transmit(&huart1, &c, 1, 1);
+  return 0;
+}
+*/
+
+#ifdef __GNUC__
+#define PUTCHAR_PROTOTYPE int __io_putchar(int ch)
+#else
+#define PUTCHAR_PROTOTYPE int fputc(int ch, FILE *f)
+#endif /* __GNUC__ */
+
+void __io_putchar(int ch) { HAL_UART_Transmit(&huart1, &ch, 1, 1); }

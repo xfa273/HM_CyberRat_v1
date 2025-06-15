@@ -1,0 +1,4 @@
+path.c:10:6:simplifyPath	8
+path.c:58:6:convertLTurn	29
+path.c:166:6:convertDiagonal	66
+path.c:464:6:makePath	28
