@@ -148,7 +148,7 @@ void adachi(void) {
         //----右折----
         case 0x44:
 
-            turn_R90(1);
+            turn_R90(0);
 
             turn_dir(DIR_TURN_R90); // マイクロマウス内部位置情報でも右回転処理
 
@@ -188,7 +188,7 @@ void adachi(void) {
         //----左折----
         case 0x11:
 
-            turn_L90(1);
+            turn_L90(0);
 
             turn_dir(DIR_TURN_L90); // マイクロマウス内部位置情報でも右回転処理
 

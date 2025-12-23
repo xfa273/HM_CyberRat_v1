@@ -15,10 +15,10 @@
     走行系
 ------------------------------------------------------------*/
 /*走行パラメータ*/
-#define D_TIRE 12.48F       // タイヤ直径[mm]
+#define D_TIRE 12.9F       // タイヤ直径[mm]
 #define DIST_HALF_SEC 45    // 迷路の半区間距離[mm]
-#define DIST_FIRST_SEC 9    // 最初の区画の距離[mm]
-#define DIST_SET_POSITION 6 // 壁当て後の前進距離[mm]
+#define DIST_FIRST_SEC 12.5    // 最初の区画の距離[mm]
+#define DIST_SET_POSITION 12.5 // 壁当て後の前進距離[mm]
 
 #define ALPHA_ROTATE_90 1500    // 超信地旋回の角加速度[deg/sec^2]
 #define ANGLE_ROTATE_90_R 90.0F // 超信地旋回の角度[deg]
@@ -27,13 +27,13 @@
 #define DIFF_SETPOSITION 500 // スラロームを位置合わせに変更する制御量
 
 /*PIDパラメータ*/
-#define KP_DISTANCE 28.0F // 並進位置制御のP項  28.0F 30.0
+#define KP_DISTANCE 26.0F // 並進位置制御のP項  28.0F 30.0
 #define KI_DISTANCE 0.01F // 並進位置制御のI項  0.01F 0.04
-#define KD_DISTANCE 28.0F // 並進位置制御のD項  28.0F 150.0
+#define KD_DISTANCE 26.0F // 並進位置制御のD項  28.0F 150.0
 
-#define KP_VELOCITY 50.0F // 並進速度制御のP項  50.0F 10.0
-#define KI_VEROCITY 0.05F // 並進速度制御のI項  0.05F 0.04
-#define KD_VEROCITY 50.0F // 並進速度制御のD項  60.0F 100.0
+#define KP_VELOCITY 45.0F // 並進速度制御のP項  50.0F 10.0
+#define KI_VEROCITY 0.04F // 並進速度制御のI項  0.05F 0.04
+#define KD_VEROCITY 45.0F // 並進速度制御のD項  60.0F 100.0
 
 #define KP_ANGLE 0.0F // 角度制御のP項
 #define KI_ANGLE 0.0F // 角度制御のI項
@@ -46,8 +46,8 @@
 
 #define KP_IMU 1.0F // IMUの角速度の補正係数
 
-#define FAIL_COUNT_LR 50    // 左右差フェイルセーフ発動までのカウント数[ms]
-#define FAIL_LR_ERROR 10000 // 左右差フェイルセーフ発動のモータ出力左右差
+#define FAIL_COUNT_LR 3    // 左右差フェイルセーフ発動までのカウント数[ms]
+#define FAIL_LR_ERROR 3000 // 左右差フェイルセーフ発動のモータ出力左右差
 #define FAIL_COUNT_ACC 20   // 衝突フェイルセーフ発動までのカウント数[ms]
 #define FAIL_ACC 17000      // 衝突フェイルセーフ発動の加速度
 
@@ -62,10 +62,10 @@
     センサ系
 ------------------------------------------------------------*/
 /*壁判断閾値*/
-#define WALL_BASE_FR 300 // 前壁右センサ    //700
-#define WALL_BASE_FL 700 // 前壁左センサ    //700
-#define WALL_BASE_R 180  // 右壁センサ  //800
-#define WALL_BASE_L 180  // 左壁センサ  //800
+#define WALL_BASE_FR 150 // 前壁右センサ    //700
+#define WALL_BASE_FL 150 // 前壁左センサ    //700
+#define WALL_BASE_R 400  // 右壁センサ  //800
+#define WALL_BASE_L 400  // 左壁センサ  //800
 #define WALL_DIFF_THR 22 // 壁センサ値の変化量のしきい値
 #define THR_F_WALL 6000  // 前壁で停止するためのしきい値
 #define K_SENSOR 1.0F    // センサ値の補正係数
